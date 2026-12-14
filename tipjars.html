@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        
+        <title>Support Michael Eskin's Music Tools</title>
+        
+        <meta charset="UTF-8">
+        <meta http-equiv="Content-Type" content="text/html">
+        <meta content="Michael Eskin, music tools, ABC Transcription Tools, music notation, tunebooks, free music software" name="keywords">
+        <meta name="description" content="Help support the continued development and maintenance of Michael Eskin's free music tools, including ABC Transcription Tools.">
+        <meta name="abstract" content="Support Michael Eskin's free music tools and their ongoing development.">
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Support Michael Eskin's Music Tools" />
+        <meta property="og:description" content="Help keep Michael Eskin's free music tools available through voluntary support for development, maintenance, and hosting." />
+        <meta property="og:url" content="https://michaeleskin.com/tipjars.html" />
+        <meta property="og:site_name" content="Michael Eskin's Music Tools" />
+        <meta property="og:image" content="https://michaeleskin.com/abctools/img/abc-icon.png" />
+        <meta name="theme-color" content="#ffffff">
+        <meta name="apple-mobile-web-app-title" content="Support Music Tools">
+        <meta name="application-name" content="Support Music Tools">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- Icons -->
+        <link rel="icon" href="https://michaeleskin.com/abctools/img/abc-favicon-32x32.png" type="image/png">
+        <link rel="icon" href="https://michaeleskin.com/abctools/img/abc-favicon.ico">
+        <link rel="apple-touch-icon" href="https://michaeleskin.com/abctools/img/abc-apple-icon-180x180.png">
+        <!-- Google Analytics 4: same property as the music tools. -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-VM0N9HL3MK"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){ dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', 'G-VM0N9HL3MK');
+        </script>
+        <style>
+
+        p {
+        font-size:14pt;
+        font-family:"Helvetica";
+        line-height: 28px;
+        }
+        
+        h1 {
+        font-size:16pt;
+        font-family:"Helvetica";
+        margin-bottom:32px;
+        }
+        
+        hr {
+        margin-top:24px;
+        margin-bottom:24px;
+        }
+        
+        body {
+        padding:10px;
+        text-align: center;
+        }
+        
+        #maindiv{
+        margin: 0 auto;
+        text-align: left;
+        width: min(800px, 100%);
+        background-color: white;
+        }
+
+        .support-box {
+        text-align: center;
+        padding: 30px 32px 24px 32px;
+        background-color: honeydew;
+        border-radius: 10px;
+        }
+
+        .support-heading {
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 21pt;
+        font-weight: 700;
+        margin: 0 0 16px 0;
+        }
+
+        .support-lead {
+        font-size: 15pt;
+        line-height: 30px;
+        }
+
+        .tip-button {
+        display: inline-block;
+        margin: 6px 5px 12px 5px;
+        padding: 10px 22px;
+        border: 2px solid #5a189a;
+        border-radius: 8px;
+        color: #5a189a;
+        background: white;
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 14pt;
+        font-weight: 700;
+        text-decoration: none;
+        }
+
+        .tip-button:hover {
+        background: #f5edff;
+        }
+
+        .paypal-label {
+        margin-bottom: 12px;
+        }
+
+        .paypal-amounts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 540px;
+        margin: 0 auto 20px;
+        }
+
+        .paypal-amounts .tip-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding: 11px 6px;
+        min-width: 0;
+        box-sizing: border-box;
+        line-height: 1.3;
+        }
+
+        .tip-button:focus-visible {
+        outline: 3px solid #5a189a;
+        outline-offset: 3px;
+        }
+
+        /* Simple, unobtrusive summary of what donations support. */
+        .support-uses {
+        margin: 24px auto 22px;
+        max-width: 640px;
+        }
+
+        .support-uses-title {
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 15pt;
+        font-weight: 700;
+        margin: 0 0 12px;
+        }
+
+        .support-uses-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        }
+
+        .support-use {
+        background: #fff;
+        border: 1px solid #d4e5d8;
+        border-radius: 9px;
+        padding: 13px 10px;
+        font-family: Helvetica, Arial, sans-serif;
+        line-height: 1.35;
+        }
+
+        .support-use strong {
+        display: block;
+        font-size: 12.5pt;
+        margin-bottom: 6px;
+        }
+
+        .support-use span {
+        display: block;
+        font-size: 11pt;
+        }
+
+        .venmo-link {
+        color: #5a189a;
+        }
+
+        .venmo-link:focus-visible {
+        outline: 3px solid #5a189a;
+        outline-offset: 3px;
+        }
+
+        .thanks {
+        font-weight: 700;
+        margin-bottom: 8px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+
+            #maindiv {
+                width: 100%;
+            }
+
+            .page-title {
+                display: inline-block;
+                max-width: 92%;
+                font-family: Helvetica, Arial, sans-serif !important;
+                font-size: 24px;
+                line-height: 1.2;
+            }
+
+            .portrait {
+                width: 190px;
+                height: 190px;
+            }
+
+            hr {
+                margin-top: 18px;
+                margin-bottom: 18px;
+            }
+
+            .support-box {
+                padding: 22px 18px 18px;
+                border-radius: 9px;
+            }
+
+            .support-heading {
+                font-size: 18pt;
+                line-height: 1.25;
+                margin-bottom: 14px;
+            }
+
+            p,
+            .support-lead {
+                font-size: 12.5pt;
+                line-height: 1.45;
+            }
+
+            .support-box p {
+                margin-top: 14px;
+                margin-bottom: 14px;
+            }
+
+            .support-box br {
+                display: none;
+            }
+
+            .tip-button {
+                margin: 4px 0 8px;
+                padding: 11px 22px;
+                min-width: 180px;
+            }
+
+            .paypal-amounts {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .paypal-amounts .tip-button {
+                margin: 0;
+                min-width: 0;
+                padding: 11px 5px;
+                font-size: 12.5pt;
+            }
+
+            .support-uses {
+                margin-top: 20px;
+            }
+
+            .support-uses-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .support-use {
+                padding: 10px 12px;
+            }
+
+            .support-use strong {
+                margin-bottom: 3px;
+            }
+
+            .thanks {
+                margin-top: 18px !important;
+            }
+
+            #maindiv > div:last-of-type p {
+                margin-top: 12px;
+                margin-bottom: 12px;
+            }
+        }
+        
+        .image_holder{
+        text-align: center;
+        }
+        
+        </style>
+        
+    </head>
+    <body>
+        <div id="maindiv">
+            <div style="text-align: center;">
+                <font face="Arial" size="6" id="pagetitle" class="page-title">Support Michael Eskin's Music Tools</font><br>
+                <div style="text-align: center;margin-top:24px;">
+                    <a href="https://michaeleskin.com" target="_blank" rel="noopener noreferrer">
+                        <img src="img/michael240.jpg" class="size-full wp-image-22 portrait" style="margin-top:0px;" alt="Michael Eskin, headshot photo" style="margin-top: 20px" width="180" height="180" title="Click to visit Michael's Home Page">
+                    </a>
+                </div>
+             </div>
+            <hr>
+            <div class="support-box">
+                <div class="support-heading">Supporting My Music Tools</div>
+
+                <p class="support-lead">I enjoy creating and sharing the <strong>ABC Transcription Tools</strong> and my other<br/>music utilities with the music community, and I hope you find them useful.</p>
+
+                <p>All of my tools are free to use.</p>
+                <p>If you'd like to support my work, donations are always appreciated and help with hosting and other expenses involved in keeping the tools available.</p>
+
+                <p>Your support helps me continue developing new features, fixing bugs,<br/>maintaining the tools, and keeping them freely available to everyone.</p>
+
+                <p><strong>Any support is genuinely appreciated.</strong></p>
+
+                <p class="paypal-label"><strong>Donate with PayPal</strong></p>
+                <div class="paypal-amounts notranslate" aria-label="Choose a PayPal donation amount">
+                    <a class="tip-button" href="https://paypal.me/MichaelEskin/5USD" target="_blank" rel="noopener noreferrer" data-donation-method="paypal" data-donation-amount="5">$5</a>
+                    <a class="tip-button" href="https://paypal.me/MichaelEskin/10USD" target="_blank" rel="noopener noreferrer" data-donation-method="paypal" data-donation-amount="10">$10</a>
+                    <a class="tip-button" href="https://paypal.me/MichaelEskin/25USD" target="_blank" rel="noopener noreferrer" data-donation-method="paypal" data-donation-amount="25">$25</a>
+                    <a class="tip-button" href="https://paypal.me/MichaelEskin/50USD" target="_blank" rel="noopener noreferrer" data-donation-method="paypal" data-donation-amount="50">$50</a>
+                    <a class="tip-button" href="https://paypal.me/MichaelEskin/100USD" target="_blank" rel="noopener noreferrer" data-donation-method="paypal" data-donation-amount="100">$100</a>
+                    <a class="tip-button" href="https://paypal.me/MichaelEskin" target="_blank" rel="noopener noreferrer" data-donation-method="paypal" data-donation-amount="other">Other Amount</a>
+                </div>
+
+                <p class="notranslate"><strong>Venmo</strong><br><a class="venmo-link" href="https://venmo.com/u/MichaelEskin" target="_blank" rel="noopener noreferrer" data-donation-method="venmo" data-donation-amount="other">@MichaelEskin</a></p>
+
+                <div class="support-uses" aria-labelledby="support-uses-title">
+                    <div class="support-uses-title" id="support-uses-title">What Your Support Helps With</div>
+                    <div class="support-uses-grid">
+                        <div class="support-use"><strong>Hosting</strong><span>Keeping the tools online and accessible.</span></div>
+                        <div class="support-use"><strong>Maintenance</strong><span>Fixing bugs and keeping things working.</span></div>
+                        <div class="support-use"><strong>New Features</strong><span>Continuing to build and improve tools for musicians.</span></div>
+                    </div>
+                </div>
+
+                <p class="thanks">Thank you for supporting my work!</p>
+                <p style="margin-top:0;">— Michael</p>
+            </div>
+            <hr>
+            <div style="text-align: center;">
+                <p>The ABC Transcription Tools and related utilities were developed by <a href="https://michaeleskin.com" target="_blank">Michael Eskin</a>.</p>
+                <p>Full project source for all of the tools are available on: <a href="https://github.com/seisiuneer/abctools" target="_blank">GitHub</a>.</p>
+            </div>
+            <hr>
+        </div>
+    </body>
+    <script>
+    
+    /* Donation-link clicks only; these events do not indicate completed payments. */
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var rawSource = params.get('src') || params.get('utm_source') || '';
+        var source = /^[a-zA-Z0-9_-]{1,64}$/.test(rawSource) ? rawSource : 'unspecified';
+
+        if (typeof gtag === 'function') {
+            gtag('event', 'support_page_view', { support_source: source });
+        }
+
+        document.querySelectorAll('[data-donation-method]').forEach(function (link) {
+            link.addEventListener('click', function () {
+                if (typeof gtag === 'function') {
+                    gtag('event', 'donation_link_click', {
+                        donation_method: link.getAttribute('data-donation-method'),
+                        donation_amount: link.getAttribute('data-donation-amount'),
+                        support_source: source,
+                        transport_type: 'beacon'
+                    });
+                }
+            });
+        });
+    })();
+
+    //
+    // Are we on iOS?
+    //
+    function isIOS() {
+    
+    if (/iPad|iPhone|iPod/.test(navigator.platform)) {
+    return true;
+    } else {
+    return navigator.maxTouchPoints &&
+    navigator.maxTouchPoints > 2 &&
+    /MacIntel/.test(navigator.platform);
+    }
+    }
+    
+    function DoStartup() {
+    
+    //
+    // iOS Styling adaptation
+    //
+    
+    var gIsIOS = isIOS();
+    
+    if (gIsIOS) {
+    // Fix the title font
+    var elem = document.getElementById("pagetitle");
+    elem.size = 5;
+    elem.style.fontFamily = "Helvetica";
+    }
+    
+    }
+    
+    //
+    // Wait for the document to be ready, then fire a function
+    //
+    
+    function WaitForReady(fn) {
+    if (document.readyState !== 'loading') {
+    fn();
+    return;
+    }
+    
+    document.addEventListener('DOMContentLoaded', fn);
+    
+    }
+    
+    //
+    // Wait for the document to be ready, then startup
+    //
+    
+    WaitForReady(DoStartup);
+    
+    </script>
+</html>
