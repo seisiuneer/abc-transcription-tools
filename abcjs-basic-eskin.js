@@ -2,7 +2,7 @@
  * 
  * abcjs-basic-eskin.js - Custom version of abcjs for use with the ABC Transcription Tools
  *
- * Project repo at: https://github.com/seisiuneer/abctools
+ * Project repo at: https://github.com/seisiuneer/abc-transcription-tools
  * 
  *
  * MIT License
