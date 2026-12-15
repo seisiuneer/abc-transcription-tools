@@ -1,0 +1,2624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABC Anglo Concertina Fingering Image Generator</title>
+<meta name="description" content="Generate a sequence of Anglo concertina fingering JPEG images from ABC tunes, with Jeffries and Wheatstone layouts, On-Row and Cross-Row fingering styles, and one clearly labeled Push/Draw diagram per note." />
+<meta name="keywords" content="ABC notation, Anglo concertina, concertina fingering, Jeffries concertina, Wheatstone concertina, Cross-Row fingering, On-Row fingering, Irish traditional music, ABC Transcription Tools" />
+<meta name="author" content="Michael Eskin" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="ABC Anglo Concertina Fingering Image Generator" />
+<meta property="og:description" content="Generate a sequence of clearly labeled Anglo concertina fingering JPEG images from ABC tunes, with Jeffries and Wheatstone layouts, On-Row and Cross-Row styles, and Push/Draw guidance for every note." />
+<meta property="og:site_name" content="ABC Anglo Concertina Fingering Image Generator" />
+<meta property="og:url" content="https://michaeleskin.com/tools/abc-anglo-fingering-image-generator.html" />
+<meta property="og:image" content="https://michaeleskin.com/tools/img/abc-anglo-fingering-image-generator-2.jpg"/>
+<link rel="apple-touch-icon" sizes="180x180" href="https://michaeleskin.com/abctools/img/abc-apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://michaeleskin.com/abctools/img/abc-favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://michaeleskin.com/abctools/img/abc-favicon-16x16.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VM0N9HL3MK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VM0N9HL3MK');
+</script>
+
+<style>
+:root{--green:#176b43;--gold:#e2ad3b;--border:rgba(127,127,127,.35)}
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#17241c;background:#fff}
+.app-header{position:relative;color:#fff;background:linear-gradient(135deg,rgba(11,55,34,.97),rgba(23,107,67,.96));border-bottom:5px solid var(--gold);padding:18px 20px 16px;text-align:center}
+.app-header h1{margin:0;font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.1} .app-header p{margin:8px auto 0;color:#dcebe2;max-width:850px}
+.version{position:absolute;right:22px;top:13px;font-size:.78rem;color:#dcebe2;font-weight:600}
+.tipJarButton{position:absolute;left:28px;top:14px;padding:7px 11px;border:1px solid #c8fff1;border-radius:6px;background:#7fffd4;color:#12382d;text-decoration:none;font-size:.84rem;font-weight:750;transition:background-color .05s ease,border-color .05s ease,box-shadow .05s ease}
+.tipJarButton:hover,.tipJarButton:focus-visible{background:#b8ffe8;border-color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.22)}
+@media(max-width:760px){
+  .app-header{
+    padding:62px 14px 16px;
+  }
+  .app-header h1{
+    font-size:clamp(1.45rem,7vw,1.9rem);
+    line-height:1.12;
+    padding:0;
+  }
+  .app-header p{
+    margin-top:10px;
+    font-size:.95rem;
+    line-height:1.35;
+    max-width:34rem;
+  }
+  .tipJarButton{
+    left:12px;
+    top:12px;
+    font-size:.78rem;
+    padding:6px 10px;
+  }
+  .version{
+    display:block;
+    right:12px;
+    top:14px;
+    font-size:.72rem;
+  }
+  main{
+    margin:16px auto;
+    padding:0 12px 22px;
+  }
+  .card{
+    padding:14px;
+    margin-bottom:12px;
+  }
+}
+@media(max-width:1050px){
+  .app-header{
+    padding-top:64px;
+  }
+  .app-header h1{
+    font-size:clamp(1.65rem,4.5vw,2.15rem);
+    line-height:1.12;
+  }
+  .tipJarButton{
+    left:28px;
+    top:16px;
+  }
+  .version{
+    right:28px;
+    top:19px;
+  }
+}
+main{max-width:820px;margin:24px auto;padding:0 18px 28px} .card{border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 14px;font-size:1.2rem} label{display:block;font-weight:650;margin:14px 0 7px}
+input[type=file],select,button{font:inherit;width:100%} select{appearance:none;min-height:42px;padding:8px 40px 8px 11px;border:1px solid #b8c7bd;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%230d4c2f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+button{border:1px solid #9dbaf2;background:#e8f1ff;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer} button:hover:not(:disabled){background:#cfe2ff} button:disabled{opacity:.45;cursor:default}
+.filepick{border:1px dashed #9db4a4;border-radius:10px;padding:14px;background:#f8fbf9}
+/* Make the native Browse/Choose File button easier to see and tap. */
+#openFile::file-selector-button{font:600 17px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:11px 20px;min-height:46px;margin-right:12px;border:1px solid #9db4a4;border-radius:8px;background:#e8f1ff;color:#17241c;cursor:pointer}
+#openFile::-webkit-file-upload-button{font:600 17px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:11px 20px;min-height:46px;margin-right:12px;border:1px solid #9db4a4;border-radius:8px;background:#e8f1ff;color:#17241c;cursor:pointer}
+#openFile{font-size:16px;max-width:100%} .muted{color:#607068;font-size:.92rem;margin-top:8px}
+.status{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.45;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:620px){.grid{grid-template-columns:1fr}}
+.note{font-size:.9rem;line-height:1.45;color:#4d5c54}
+.modal_filename_background{background:#000;opacity:.4} .modal_filename_main{border:1px solid #333;box-shadow:0 0 15px -2px rgba(0,0,0,.75);width:min(620px,calc(100vw - 48px))!important;max-width:min(620px,calc(100vw - 48px))!important;height:auto!important;max-height:260px!important;overflow:hidden!important}
+.modal_filename_inner{padding:20px 22px 18px;background:#fff;color:#000;display:flex;flex-direction:column} .modal_filename_content{margin:8px 0 10px;overflow:auto!important}
+.modal_filename_main,.modal_filename_main input,.modal_filename_main button{font-size:16px} .modal_filename_main input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.modal_filename_buttons{text-align:center;margin-top:14px;padding:10px 0 12px} .modal_filename_buttons button{margin:0 3px;width:100px}
+
+/* Instructions DayPilot alert */
+.modal_instructions_background{background:#000;opacity:.4}
+.modal_instructions_main{
+  border:1px solid #333;
+  box-shadow:0 0 15px -2px rgba(0,0,0,.75);
+  width:min(700px,calc(100vw - 32px))!important;
+  max-width:min(700px,calc(100vw - 32px))!important;
+  height:min(620px,calc(100vh - 48px))!important;
+  max-height:min(620px,calc(100vh - 48px))!important;
+  overflow:hidden!important;
+}
+.modal_instructions_inner{
+  height:100%!important;
+  padding:0!important;
+  background:#fff;
+  color:#17241c;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+.modal_instructions_content{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  padding:22px 24px 16px!important;
+  margin:0!important;
+  text-align:left!important;
+  line-height:1.5;
+  -webkit-overflow-scrolling:touch;
+}
+.modal_instructions_content h2{margin:0 0 14px;font-size:1.35rem}
+.modal_instructions_content h3{margin:18px 0 6px;font-size:1.02rem}
+.modal_instructions_content p{margin:0 0 10px}
+.modal_instructions_content ol,.modal_instructions_content ul{margin:6px 0 12px;padding-left:24px}
+.modal_instructions_buttons{
+  flex:0 0 auto!important;
+  position:relative!important;
+  bottom:auto!important;
+  margin:0!important;
+  padding:12px 16px 14px!important;
+  border-top:1px solid var(--border);
+  background:#fff;
+  text-align:center!important;
+}
+.modal_instructions_buttons button{
+  width:110px!important;
+  margin:0 auto!important;
+  float:none!important;
+  display:inline-block!important;
+}
+@media(max-width:620px){
+  .modal_instructions_main{
+    width:calc(100vw - 20px)!important;
+    max-width:calc(100vw - 20px)!important;
+    height:calc(100vh - 28px)!important;
+    max-height:calc(100vh - 28px)!important;
+  }
+  .modal_instructions_content{padding:18px 18px 14px!important}
+}
+
+
+/* Instructions shares the Donate button styling and position on the opposite side. */
+.app-header #instructionsBtn { position:absolute; left:auto; right:28px; top:14px;
+  width:auto; min-width:0; display:inline-flex; align-items:center; justify-content:center;
+  appearance:none; -webkit-appearance:none; cursor:pointer; font-family:inherit; line-height:normal; }
+@media(max-width:1050px) { .app-header #instructionsBtn { right:28px; top:16px; } }
+</style>
+</head>
+<body>
+<header class="app-header">
+<a class="tipJarButton" href="https://michaeleskin.com/abctools/tipjars.html" rel="noopener noreferrer" target="_blank">Donate</a>
+<button id="instructionsBtn" class="tipJarButton" type="button" aria-label="Open instructions">Instructions</button><h1>ABC Anglo Concertina Fingering Image Generator</h1>
+<p>Open an ABC file, solve Anglo concertina fingerings, and export one JPEG fingering diagram per note.</p></header>
+<main>
+  <section class="card">
+    <h2>ABC File</h2>
+    <div class="filepick"><input id="openFile" type="file" accept=".abc,.txt,text/plain"><div id="fileInfo" class="muted">No ABC file loaded.</div></div>
+    <div class="grid">
+      <div><label for="system">Fingering system</label><select id="system"><option value="jeffries">Jeffries</option><option value="wheatstone">Wheatstone</option></select></div>
+      <div><label for="style">Fingering style</label><select id="style"><option value="onrow">On-Row</option><option value="cross" selected>Cross-row (C5 on G-row draw)</option><option value="cross-cpush">Cross-row (C5 on C-row push)</option></select></div>
+    </div>
+    <label for="level">Level to show on tune</label>
+    <select id="level">
+      <option value="none" selected>None</option>
+      <option value="Introductory">Introductory</option>
+      <option value="Very Easy">Very Easy</option>
+      <option value="Easy">Easy</option>
+      <option value="Moderate">Moderate</option>
+      <option value="Moderately Hard">Moderately Hard</option>
+      <option value="Hard">Hard</option>
+      <option value="Very Hard">Very Hard</option>
+      <option value="Advanced">Advanced</option>
+      <option value="Expert">Expert</option>
+    </select>
+  </section>
+  <section class="card">
+    <button id="generateBtn" disabled>Generate JPEG Images and Save ZIP</button>
+  </section>
+  <section class="card"><h2>Status</h2><div id="status" class="status">Ready. Open an ABC file.</div></section>
+  
+</main>
+<script src="daypilot-modal.min-3.10.1.js"></script>
+<script src="jszip-min.js"></script>
+
+<script>
+
+var gInjectTab_ConcertinaFingering = 0;
+var gInjectTab_ConcertinaStyle = 0;
+var gInjectTab_GaryCoover = false;
+// Preserve physical button identity so the image renderer can highlight the exact button.
+var gAngloButtonNames = [
+ "L1a","L2a","L3a","L4a","L5a","R1a","R2a","R3a","R4a","R5a",
+ "L1","L2","L3","L4","L5","R1","R2","R3","R4","R5",
+ "L6","L7","L8","L9","L10","R6","R7","R8","R9","R10"
+];
+
+//
+// app-anglo-fingerings.js
+//
+// ABC Muscial Notation Converter for Anglo Concertina
+//
+// This version for integration into the ABC Transcription Tools
+//
+// Annotates an ABC format tune with semi-optimal fingerings
+// for the Anglo Concertina.
+//
+// This code is a fork of the original Anglo Concertina fingering utility at:
+//
+// https://jvandonsel.github.io/fingering/fingering.html
+//
+// Updated and extended 19 July 2023 by: 
+//
+// Michael Eskin
+// https://michaeleskin.com
+//
+// Copyright (c) 2013 James van Donsel
+//
+// Released under CC0 - No Rights Reserved
+// https://creativecommons.org/share-your-work/public-domain/cc0/
+//
+
+//
+// Put the whole thing in a function for isolation
+//
+var angloFingeringsGenerator = function (theABC, callback){
+
+    var gAngloVerbose = false;
+
+    var abcOutput = "";
+
+    // *** CHANGE: collect tunes that needed `x` substitutions
+    var tunesWithX = [];
+    var currentTuneHadX = false;
+
+    // Button constructor
+    var Button = function(name, notes, cost, finger) {
+        this.name = name;
+        this.notes = notes;
+        this.cost = cost;
+        this.finger = finger;
+    };
+
+    // Button maps
+    // Lower cost means button is preferred
+    // Notes are [PUSH, DRAW].
+    var PUSH_INDEX = 0;
+    var DRAW_INDEX = 1;
+
+    var baseMapOriginal = {
+
+        // Top row, LH
+        "L1a": new Button("L1a", ["E,", "F,"], 10, "l4"),
+        "L2a": new Button("L2a", ["A,", "_B,"], 10, "l4"),
+        "L3a": new Button("L3a", ["^C", "_E"], 10, "l3"),
+        "L4a": new Button("L4a", ["A", "G"], 10, "l2"),
+        "L5a": new Button("L5a", ["^G", "_B"], 10, "l1"),
+
+        // Middle row, LH
+        "L1": new Button("L1", ["C,", "G,"], 1, "l4"),
+        "L2": new Button("L2", ["G,", "B,"], 1, "l4"),
+        "L3": new Button("L3", ["C", "D"], 1, "l3"),
+        "L4": new Button("L4", ["E", "F"], 1, "l2"),
+        "L5": new Button("L5", ["G", "A"], 1, "l1"),
+
+        // Bottom row, LH
+        "L6": new Button("L6", ["B,", "A,"], 1, "l4"),
+        "L7": new Button("L7", ["D", "^F"], 2, "l4"),
+        "L8": new Button("L8", ["G", "A"], 2, "l3"),
+        "L9": new Button("L9", ["B", "c"], 2, "l2"),
+        "L10": new Button("L10", ["d", "e"], 2, "l1"),
+
+        // Middle row, RH
+        "R1": new Button("R1", ["c", "B"], 1, "r1"),
+        "R2": new Button("R2", ["e", "d"], 1, "r2"),
+        "R3": new Button("R3", ["g", "f"], 2, "r3"),
+        "R4": new Button("R4", ["c'", "a"], 2, "r4"),
+        "R5": new Button("R5", ["e'", "b"], 2, "r4"),
+
+        // Bottom row, RH
+        "R6": new Button("R6", ["g", "^f"], 1, "r1"),
+        "R7": new Button("R7", ["b", "a"], 1, "r2"),
+        "R8": new Button("R8", ["d'", "c'"], 1, "r3"),
+        "R9": new Button("R9", ["g'", "e'"], 1, "r4"),
+        "R10": new Button("R10", ["b'", "^f'"], 1, "r4")
+
+    };
+
+    //
+    // Cross-row map for Wheatstone
+    //
+    var baseMapCrossRowWheatstone = {
+
+        // Top row, LH
+        "L1a": new Button("L1a", ["E,", "F,"], 10, "l4"),
+        "L2a": new Button("L2a", ["A,", "_B,"], 10, "l4"),
+        "L3a": new Button("L3a", ["^C", "_E"], 10, "l3"),
+        "L4a": new Button("L4a", ["A", "G"], 10, "l2"),
+        "L5a": new Button("L5a", ["^G", "_B"], 10, "l1"),
+
+        // Middle row, LH
+        "L1": new Button("L1", ["C,", "G,"], 1, "l4"),
+        "L2": new Button("L2", ["G,", "B,"], 1, "l4"),
+        "L3": new Button("L3", ["C", "D"], 1, "l3"),
+        "L4": new Button("L4", ["E", "F"], 1, "l2"),
+        "L5": new Button("L5", ["G", "A"], 1, "l1"),
+
+        // Bottom row, LH
+        "L6": new Button("L6", ["B,", "A,"], 1, "l4"),
+        "L7": new Button("L7", ["D", "^F"], 2, "l4"),
+        "L8": new Button("L8", ["G", "A"], 2, "l3"),
+        "L9": new Button("L9", ["B", "c"], 2, "l2"),
+        "L10": new Button("L10", ["d", "e"], 1, "l1"),
+
+        // Middle row, RH
+        "R1": new Button("R1", ["c", "B"], 1, "r1"),
+        "R2": new Button("R2", ["e", "d"], 2, "r2"),
+        "R3": new Button("R3", ["g", "f"], 2, "r3"),
+        "R4": new Button("R4", ["c'", "a"], 2, "r4"),
+        "R5": new Button("R5", ["e'", "b"], 2, "r4"),
+
+        // Bottom row, RH
+        "R6": new Button("R6", ["g", "^f"], 1, "r1"),
+        "R7": new Button("R7", ["b", "a"], 1, "r2"),
+        "R8": new Button("R8", ["d'", "c'"], 1, "r3"),
+        "R9": new Button("R9", ["g'", "e'"], 1, "r4"),
+        "R10": new Button("R10", ["b'", "^f'"], 1, "r4")
+
+    };
+
+    //
+    // My preferred fingering map for Cross-Row playing
+    //
+    var baseMapCrossRow = {
+
+        // Top row, LH
+        "L1a": new Button("L1a", ["E,", "F,"], 10, "l4"),
+        "L2a": new Button("L2a", ["A,", "_B,"], 10, "l4"), 
+        "L3a": new Button("L3a", ["^C", "_E"], 10, "l3"),
+        "L4a": new Button("L4a", ["A", "G"], 10, "l2"),
+        "L5a": new Button("L5a", ["^G", "_B"], 10, "l1"),
+
+        // Middle row, LH
+        "L1": new Button("L1", ["C,", "G,"], 1, "l4"),
+        "L2": new Button("L2", ["G,", "B,"], 1, "l4"),
+        "L3": new Button("L3", ["C", "D"], 1, "l3"),
+        "L4": new Button("L4", ["E", "F"], 1, "l2"),
+        "L5": new Button("L5", ["G", "A"], 1, "l1"),
+
+        // Bottom row, LH
+        "L6": new Button("L6", ["B,", "A,"], 1, "l4"), 
+        "L7": new Button("L7", ["D", "^F"], 2, "l4"),
+        "L8": new Button("L8", ["G", "A"], 2, "l3"),
+        "L9": new Button("L9", ["B", "z"], 2, "l2"),
+        "L9a": new Button("L9", ["z", "c"], 1, "l2"),
+        "L10": new Button("L10", ["d", "e"], 1, "l1"),
+
+        // Middle row, RH
+        "R1": new Button("R1", ["c", "x"], 2, "r1"),
+        "R1x": new Button("R1",["x", "B"], 1, "r1"),
+        "R2": new Button("R2", ["e", "d"], 2, "r2"),
+        "R3": new Button("R3", ["g", "f"], 2, "r3"),
+        "R4": new Button("R4", ["c'", "a"], 2, "r4"),
+        "R5": new Button("R5", ["e'", "b"], 2, "r4"),
+
+        // Bottom row, RH
+        "R6": new Button("R6", ["g", "^f"], 1, "r1"),
+        "R7": new Button("R7", ["b", "a"], 1, "r2"),
+        "R8": new Button("R8", ["d'", "c'"], 1, "r3"),
+        "R9": new Button("R9", ["g'", "e'"], 1, "r4"),
+        "R10": new Button("R10", ["b'", "^f'"], 1, "r4")
+
+    };
+
+    var jeffriesRxMapOriginal = {
+        // Top row, RH
+        "R1a": new Button("R1a", ["^d", "^c"], 1, "r1"),
+        "R2a": new Button("R2a", ["^c", "^d"], 10, "r2"),
+        "R3a": new Button("R3a", ["^g", "g"], 10, "r3"),
+        "R4a": new Button("R4a", ["^c'", "_b"], 10, "r4"),
+        "R5a": new Button("R5a", ["a", "d'"], 10, "r4")
+    };
+
+    // Prefers a R2a press C#
+    var jeffriesRxMapAlt = {
+        // Top row, RH
+        "R1a": new Button("R1a", ["^d", "^c"], 10, "r1"),
+        "R2a": new Button("R2a", ["^c", "^d"], 1, "r2"),
+        "R3a": new Button("R3a", ["^g", "g"], 10, "r3"),
+        "R4a": new Button("R4a", ["^c'", "_b"], 10, "r4"),
+        "R5a": new Button("R5a", ["a", "d'"], 10, "r4")
+    };
+
+    var wheatstoneRxMapOriginal = {
+        // Top row, RH
+        "R1a": new Button("R1a", ["^c", "^d"], 10, "r1"),
+        "R2a": new Button("R2a", ["a", "g"], 10, "r2"),
+        "R3a": new Button("R3a", ["^g", "_b"], 10, "r3"),
+        "R4a": new Button("R4a", ["^c'", "_e'"], 10, "r4"),
+        "R5a": new Button("R5a", ["a'", "f'"], 10, "r4"),
+    };
+
+    var gAngloButtonNames_GaryCoover = [
+
+        // Top row, LH
+        "1a",
+        "2a",
+        "3a",
+        "4a",
+        "5a",
+
+        // Top row, RH
+        "1a",
+        "2a",
+        "3a",
+        "4a",
+        "5a",
+
+        // Middle row, LH
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+
+        // Middle row, RH
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+
+        // Bottom row, LH
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+
+        // Bottom row, RH
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+    ];
+
+    // Initialization of the original button map
+    var jeffriesMap = null;
+    var wheatstoneMap = null;
+    var buttonToNoteMap = null;
+    var buttonMapIndex = null;
+
+    //
+    // Process the button naming matrix at tab build time
+    //
+    function processButtonNoteNames(map){
+
+        var originalButtonNames = gAngloButtonNames;
+
+        if (gInjectTab_GaryCoover){
+            gAngloButtonNames = gAngloButtonNames_GaryCoover;
+        }
+
+        // Top row
+        map["L1a"].name = gAngloButtonNames[0];
+        map["L2a"].name = gAngloButtonNames[1];
+        map["L3a"].name = gAngloButtonNames[2];
+        map["L4a"].name = gAngloButtonNames[3];
+        map["L5a"].name = gAngloButtonNames[4];
+        map["R1a"].name = gAngloButtonNames[5];
+        map["R2a"].name = gAngloButtonNames[6];
+        map["R3a"].name = gAngloButtonNames[7];
+        map["R4a"].name = gAngloButtonNames[8];
+        map["R5a"].name = gAngloButtonNames[9];
+
+        // Middle row
+        map["L1"].name = gAngloButtonNames[10];
+        map["L2"].name = gAngloButtonNames[11];
+        map["L3"].name = gAngloButtonNames[12];
+        map["L4"].name = gAngloButtonNames[13];
+        map["L5"].name = gAngloButtonNames[14];
+        map["R1"].name = gAngloButtonNames[15];
+
+        // Special case
+        if (map["R1x"]){
+            map["R1x"].name = gAngloButtonNames[15];
+        }
+
+        map["R2"].name = gAngloButtonNames[16];
+        map["R3"].name = gAngloButtonNames[17];
+        map["R4"].name = gAngloButtonNames[18];
+        map["R5"].name = gAngloButtonNames[19];
+
+        // Bottom row
+        map["L6"].name = gAngloButtonNames[20];
+        map["L7"].name = gAngloButtonNames[21];
+        map["L8"].name = gAngloButtonNames[22];
+        map["L9"].name = gAngloButtonNames[23];
+
+         // Special case
+        if (map["L9a"]){
+            map["L9a"].name = gAngloButtonNames[23];
+        }
+       
+        map["L10"].name = gAngloButtonNames[24];
+        map["R6"].name = gAngloButtonNames[25];
+        map["R7"].name = gAngloButtonNames[26];
+        map["R8"].name = gAngloButtonNames[27];
+        map["R9"].name = gAngloButtonNames[28];
+        map["R10"].name = gAngloButtonNames[29];
+
+        // Restore the original map
+        if (gInjectTab_GaryCoover){
+            gAngloButtonNames = originalButtonNames;
+        }
+
+        return map;
+    }
+
+    // 
+    // Called at solution generation time
+    //
+    function setButtonToNoteMap() {
+
+        var baseMapIndex = parseInt(gInjectTab_ConcertinaFingering);
+
+        jeffriesMap = [];
+        wheatstoneMap = [];
+
+        switch (baseMapIndex) {
+
+            // Original
+            case 0:
+
+                for (var x in jeffriesRxMapAlt) {
+                    jeffriesMap[x] = jeffriesRxMapAlt[x];
+                }
+
+                for (var x in wheatstoneRxMapOriginal) {
+                    wheatstoneMap[x] = wheatstoneRxMapOriginal[x];
+                }
+
+                for (var x in baseMapOriginal) {
+                    jeffriesMap[x] = baseMapOriginal[x];
+                    wheatstoneMap[x] = baseMapOriginal[x];
+                }
+
+                break;
+
+            // Cross-row: original G-row draw C5 (1), or alternate C-row push C5 (2).
+            case 1:
+            case 2:
+
+                for (var x in jeffriesRxMapAlt) {
+                    jeffriesMap[x] = jeffriesRxMapAlt[x];
+                }
+
+                for (var x in wheatstoneRxMapOriginal) {
+                    wheatstoneMap[x] = wheatstoneRxMapOriginal[x];
+                }
+
+                for (var x in baseMapCrossRow) {
+                    jeffriesMap[x] = baseMapCrossRow[x];
+                }
+
+                for (var x in baseMapCrossRow) {
+                      wheatstoneMap[x] = baseMapCrossRow[x];
+                }
+
+                if (baseMapIndex === 2) {
+                    // Reverse ONLY the two C5 preference costs. All other
+                    // cross-row button mappings and weights stay unchanged.
+                    // L9a: left G-row draw C5; R1: right C-row push C5.
+                    var leftC5 = baseMapCrossRow["L9a"];
+                    var rightC5 = baseMapCrossRow["R1"];
+                    jeffriesMap["L9a"] = new Button(leftC5.name, leftC5.notes, rightC5.cost, leftC5.finger);
+                    jeffriesMap["R1"] = new Button(rightC5.name, rightC5.notes, leftC5.cost, rightC5.finger);
+                    wheatstoneMap["L9a"] = new Button(leftC5.name, leftC5.notes, rightC5.cost, leftC5.finger);
+                    wheatstoneMap["R1"] = new Button(rightC5.name, rightC5.notes, leftC5.cost, rightC5.finger);
+                }
+
+                break;
+        }
+
+        if (parseInt(gInjectTab_ConcertinaStyle) == 0){
+
+            buttonToNoteMap = jeffriesMap;
+
+        }
+        else{
+
+            buttonToNoteMap = wheatstoneMap;
+
+        }
+
+        // Inject custom button names
+        buttonToNoteMap = processButtonNoteNames(buttonToNoteMap);
+
+    }
+
+
+    // Globals
+    var keySignature = null;
+    var bestCost;
+    var bestPathFromState = null;
+    var stateCount = 0;
+
+    function angloLog(s) {
+        if (gAngloVerbose)
+            console.log(s);
+    }
+
+    function generateAngloFingerings(abcInput) {
+
+        angloLog("Got input:" + abcInput);
+
+        // Make sure the button note map is up to date
+        setButtonToNoteMap();
+
+        // Find the key signature in the input
+        keySignature = findKeySignature(abcInput);
+
+        if (keySignature == null) {
+            return ("ERROR: Unknown or unsupported key signature");
+        }
+
+        // Generate an array of note objects. Each
+        var notes = getAbcNotes(abcInput);
+
+        // Generate the inverse mapping
+        var noteToButtonMap = generateNoteToButtonMap(buttonToNoteMap);
+
+        // Sort the inverse mapping table with the least costly buttons first.
+        // This speeds up tree pruning later
+        sortButtonMap(noteToButtonMap);
+
+        // Generate a state tree
+        var stateTree = generateStateTree(notes, noteToButtonMap);
+
+        var path = chooseFingerings(stateTree);
+
+        if (path != null) {
+            // Preserve the original fingering path except at the two repeat boundaries.
+            correctSecondEndingEntryFingerings(path, notes, noteToButtonMap);
+            correctFirstEndingExitFingerings(path, notes, noteToButtonMap);
+            correctStandardRepeatExitFingerings(path, notes, noteToButtonMap);
+            correctTuneLoopExitFingering(path, notes, noteToButtonMap);
+        }
+
+        if (path == null) {
+            angloLog("No fingerings generated!");
+            return abcOutput;
+        }
+
+        // Merge the chosen fingerings with the ABC notation
+        abcOutput = mergeFingerings(abcInput, path, notes);
+
+        return abcOutput;
+
+    }
+
+
+    // Path constructor.
+    var Path = function(states, cost) {
+        this.states = states;
+        this.cost = cost;
+    };
+
+    // Note constructor
+    var Note = function(index, unNormalizedValue, normalizedValue) {
+        this.index = index; // Index of this note in the original ABC input string
+        this.unNormalizedValue = unNormalizedValue;
+        this.normalizedValue = normalizedValue;
+    };
+
+    // State constructor
+    var State = function(note, button, direction) {
+        this.note = note;
+        this.button = button;
+        this.direction = direction;
+        this.nextStates = [];
+        this.id = stateCount++;
+
+        this.toString = function() {
+            var s = "[" + this.id + "] Note:";
+            if (this.note) { s += this.note.normalizedValue; } else { s += "none"; }
+            s += " Button:" + this.button.name;
+            return s;
+        };
+    };
+
+
+    // Determines the key signature
+    function findKeySignature(abcInput) {
+        var match = String(abcInput || "").match(/^[ \t]*K[ \t]*:[ \t]*([A-Ga-g])([b#])?[ \t]*(.*?)$/m);
+        if (!match) return null;
+        var tonic = match[1].toUpperCase() + (match[2] || "");
+        var extra = (match[3] || "").replace(/%.*/, "").trim();
+        var first = ((extra.toLowerCase().match(/^([^\s]+)/) || ["", ""])[1]);
+        var flatness = 0;
+        if (first === "m" || first.startsWith("min") || first.startsWith("aeo")) flatness = 3;
+        else if (first.startsWith("mix")) flatness = 1;
+        else if (first.startsWith("dor")) flatness = 2;
+        else if (first.startsWith("phr")) flatness = 4;
+        else if (first.startsWith("loc")) flatness = 5;
+        else if (first.startsWith("lyd")) flatness = -1;
+        else if (first.startsWith("exp")) tonic = "C";
+        var signature = keySignatureMap(tonic, flatness);
+        if (!signature) return null;
+        for (var accidental of extra.match(/[=^_][A-Ga-g]/g) || []) {
+            var name = accidental[1].toUpperCase();
+            signature.sharps = signature.sharps.replaceAll(name, "");
+            signature.flats = signature.flats.replaceAll(name, "");
+            if (accidental[0] === "^") signature.sharps += name;
+            else if (accidental[0] === "_") signature.flats += name;
+        }
+        return signature;
+    }
+
+
+    // Calculates a key signature map given a tonic and a mode
+    function keySignatureMap(tonic, modeFlatness) {
+        var circleOfFifths = "FCGDAEB";
+
+        var signature = {
+            sharps: "",
+            flats: ""
+        };
+
+        var baseSharpness = circleOfFifths.indexOf(tonic[0]) - 1;
+
+        if (baseSharpness == -2) {
+            angloLog("Bad tonic: " + tonic);
+            return null;
+        }
+
+        if (tonic.slice(1) == "b") {
+            baseSharpness -= 7;
+        } else if (tonic.slice(1) == "#") {
+            baseSharpness += 7;
+        }
+
+        var totalSharpness = baseSharpness - modeFlatness;
+
+        if (totalSharpness > 7) {
+            angloLog("Too many sharps: " + totalSharpness);
+            return null;
+        } else if (totalSharpness < -7) {
+            angloLog("Too many flats: " + (totalSharpness * -1));
+            return null;
+        } else if (totalSharpness > 0) {
+            signature.sharps = circleOfFifths.slice(0, totalSharpness);
+        } else if (totalSharpness < 0) {
+            signature.flats = circleOfFifths.slice(totalSharpness);
+        }
+
+        signature.accidentalSharps = "";
+        signature.accidentalFlats = "";
+        signature.accidentalNaturals = "";
+
+        return signature;
+    }
+
+    // Merges an array of Button objects with an array of Notes
+    // with the original string input.
+    // Returns a merged string.
+    function mergeFingerings(input, path, notes) {
+
+        // Drop the first state of the path - it's a dummy root state
+        path.states.shift();
+
+        if (path.states.length != notes.length) {
+            return "ERROR: Internal error. Length mismatch";
+        }
+
+        var result = input;
+        var insertedTotal = 0;
+
+        var location = parseInt(gInjectTab_TabLocation);
+
+        for (var i = 0; i < path.states.length; ++i) {
+
+            var index = notes[i].index + insertedTotal;
+
+            var fingering = path.states[i].button.name;
+
+            // *** CHANGE: mark tune if we render an x or if direction is invalid
+            const dir = path.states[i].direction;
+            const hasValidDir = (dir === PUSH_NAME || dir === DRAW_NAME);
+
+            if (fingering === "x" || !hasValidDir) {
+                currentTuneHadX = true;
+                let simpleX;
+                switch (location) {
+                    case 0: // Above
+                        simpleX = "\"^x\"";
+                        break;
+                    case 1: // Below
+                        simpleX = "\"_x\"";
+                        break;
+                    default:
+                        simpleX = "\"^x\"";
+                }
+                result = result.substr(0, index) + simpleX + result.substr(index);
+                insertedTotal += simpleX.length;
+                continue;
+            }
+
+            if (gInjectTab_GaryCoover){
+
+                var finger = path.states[i].button.finger;
+
+                var isLeftSide = (finger.indexOf("l") == 0);
+
+                // Left side is below the staff
+                if (isLeftSide){
+
+                    if (path.states[i].direction == PUSH_NAME){
+
+                        // Add double quotes to fingering, to be rendered below the note
+                        fingering = "\"_" + " " + ";" + fingering + "\"";
+
+                    }
+                    else{
+
+                        var len = fingering.length;
+                        var theBar = "";
+
+                        for (var j=0;j<len;++j){
+                            theBar += "_";
+                        }
+
+                        var origFingering = fingering;
+                        fingering = "\"_" + theBar + ";";
+                        fingering = fingering + origFingering + "\"";                       
+                    }
+
+                }
+                else{
+
+                    if (path.states[i].direction == PUSH_NAME){
+
+                        // Add double quotes to fingering, to be rendered above the note
+                        fingering = "\"^" + fingering + "\"";
+
+                    }
+                    else{
+
+                        var len = fingering.length;
+                        var theBar = "";
+
+                        for (var j=0;j<len;++j){
+                            theBar += "_";
+                        }
+
+                        var origFingering = fingering;
+                        fingering = "\"^" + theBar + ";";
+                        fingering = fingering + origFingering + "\"";
+                       
+                    }
+                }
+            }
+            else{
+
+                if (gInjectTab_UseBarForDraw){
+
+                   switch (location){
+
+                        // Above
+                        case 0:
+
+                            if (path.states[i].direction == PUSH_NAME){
+
+                                // Add double quotes to fingering, to be rendered above the note
+                                fingering = "\"^" + fingering + "\"";
+
+                            }
+                            else{
+
+                                var len = fingering.length;
+                                var theBar = "";
+
+                                for (var j=0;j<len;++j){
+                                    theBar += "_";
+                                }
+
+                                var origFingering = fingering;
+                                fingering = "\"^" + theBar + ";";
+                                fingering = fingering + origFingering + "\"";
+                               
+                            }
+
+                            break;
+
+                        // Below
+                        case 1:
+
+                           if (path.states[i].direction == PUSH_NAME){
+
+                                // Add double quotes to fingering, to be rendered below the note
+                                fingering = "\"_" + " " + ";" + fingering + "\"";
+
+                            }
+                            else{
+
+                                var len = fingering.length;
+                                var theBar = "";
+
+                                for (var j=0;j<len;++j){
+                                    theBar += "_";
+                                }
+
+                                var origFingering = fingering;
+                                fingering = "\"_" + theBar + ";";
+                                fingering = fingering + origFingering + "\"";
+                               
+                            }
+     
+                            break;
+
+                    }
+                }
+                else{
+
+                    switch (location){
+
+                        // Above
+                        case 0:
+
+                            // Add double quotes to fingering, to be rendered above the note
+                            fingering = "\"^" + fingering + ";";
+
+                            // Optionally append bellows direction, to be rendered below the button number.
+                            fingering = fingering + path.states[i].direction + "\"";
+
+                            break;
+
+                        // Below
+                        case 1:
+
+                            // Add double quotes to fingering, to be rendered below the note
+                            fingering = "\"_" + fingering + ";";
+
+                            // Optionally append bellows direction, to be rendered below the button number.
+                            fingering = fingering + path.states[i].direction + "\"";
+
+                            break;
+
+                    }
+                }
+            }
+
+            var fingLen = fingering.length;
+
+            result = result.substr(0, index) + fingering + result.substr(index);
+
+            insertedTotal += fingLen;
+        }
+
+        return result;
+    }
+
+    // Determines the bellows direction (PUSH/DRAW) given
+    // a button and note.
+    function findBellowsDirection(note, button) {
+
+        if (note.normalizedValue == button.notes[PUSH_INDEX]) {
+
+            return PUSH_NAME;
+
+        } else if (note.normalizedValue == button.notes[DRAW_INDEX]) {
+
+            return DRAW_NAME;
+
+        } else {
+
+            var respelled = respellNormalized(note.normalizedValue);
+
+            if (respelled == button.notes[PUSH_INDEX]) {
+
+                return PUSH_NAME;
+
+            } else if (respelled == button.notes[DRAW_INDEX]) {
+
+                return DRAW_NAME;
+
+            } else {
+
+                return " "; // Better than saying "null"
+
+            }
+        }
+    }
+
+
+    // Determines if these two buttons would be a hop if played back-to-back
+    function isHop(button1, button2) {
+        return (button1.finger == button2.finger && button1.name != button2.name);
+    }
+
+
+    // Generate a state tree from the notes.
+    function generateStateTree(notes, noteToButtonMap) {
+
+        var firstNoteStates = null;
+        var lastNoteStates = null;
+
+        for (var i = 0; i < notes.length; ++i) {
+            var note = notes[i];
+
+            var normalizedValue = note.normalizedValue;
+            var buttons = noteToButtonMap[normalizedValue];
+
+            if (buttons == null || buttons.length < 1) {
+                angloLog("Failed to find button for note " + normalizedValue);
+                angloLog("Attempting respell...");
+                var otherName = respell(normalizedValue);
+                angloLog("Respelled as " + otherName);
+                buttons = noteToButtonMap[otherName];
+
+                // *** CHANGE: if still not found, inject a fallback 'x' button and mark tune
+                if (buttons == null || buttons.length < 1) {
+                    angloLog("Respelling as " + otherName + " failed to find a button. Inserting fallback 'x'.");
+                    const fallbackButton = new Button("x", [normalizedValue, normalizedValue], 0, "na");
+                    buttons = [fallbackButton];
+                    currentTuneHadX = true; // mark for this tune
+                }
+            }
+
+            var states = [];
+            // Create a state per button
+            buttons.forEach(function(button) {
+                states.push(new State(note, button, findBellowsDirection(note, button)));
+            });
+
+            if (firstNoteStates == null) {
+                firstNoteStates = states;
+            }
+            if (lastNoteStates != null) {
+                lastNoteStates.forEach(function(lastState) {
+                    lastState.nextStates = states;
+                });
+            }
+            lastNoteStates = states;
+        }
+
+        // Create a dummy state as our tree root
+        var rootState = new State(null, new Button("root", [], 0, "none"));
+        rootState.nextStates = firstNoteStates;
+        return rootState;
+
+    } // end generateStateTree
+
+
+
+    // Chooses fingerings (wrapper)
+    function chooseFingerings(stateTree) {
+        bestCost = 100000000;
+        bestPathFromState = {};
+        return chooseFingeringsRecursive(stateTree);
+    }
+
+    // Choose best fingerings for current state.
+    function chooseFingeringsRecursive(state) {
+
+        if (state.nextStates.length == 0) {
+            angloLog("Last state, note=" + state.note.normalizedValue + " button=" + state.button.name + ". Popping up the stack");
+            return new Path([state], state.button.cost);
+        }
+
+        var note = state.note;
+        var unNormalizedValue = null;
+        var normalizedValue = null;
+        if (note != null) {
+            unNormalizedValue = note.unNormalizedValue;
+            normalizedValue = note.normalizedValue;
+        }
+
+        angloLog("Choosing: current note=" + normalizedValue + " button=" + state.button.name);
+
+        if (bestPathFromState[state]) {
+            angloLog("Already visited state note=" + state.note.normalizedValue + " button=" + state.button.name);
+            return bestPathFromState[state];
+        }
+
+        var bestPath = new Path([], 10000000);
+
+        // Consider all the possible next states
+        for (var i = 0; i < state.nextStates.length; ++i) {
+
+            var nextState = state.nextStates[i];
+
+            angloLog("Trying next [" + i + "/" + state.nextStates.length + "] note=" + nextState.note.normalizedValue + " button=" + nextState.button.name);
+
+            // Recurse! Find the fingering for the rest of the tune.
+            var path = chooseFingeringsRecursive(nextState);
+            if (path == null) {
+                angloLog("Could not get fingerings");
+                return null;
+            }
+
+            var myCost = state.button.cost;
+            var HOP_COST = 100;
+
+            if (path.states.length != 0) {
+                var nextButton = path.states[0].button;
+
+                if (isHop(state.button, nextButton)) {
+                    angloLog("Penalizing finger hop for note " + normalizedValue);
+                    myCost += HOP_COST;
+                }
+            }
+
+            angloLog("path had cost of " + path.cost + " my cost=" + myCost);
+            if (path.cost + myCost < bestPath.cost) {
+                var newStateList = path.states.slice(0);
+                newStateList.unshift(state);
+                bestPath = new Path(newStateList, path.cost + myCost);
+                angloLog("New best path for note[" + normalizedValue + "], cost=" + bestPath.cost);
+            }
+
+        } // end for nextState
+
+        bestPathFromState[state] = bestPath;
+
+        angloLog("Done choosing: current note=" + normalizedValue + " button=" + state.button.name + " best cost=" + bestPath.cost);
+
+        return bestPath;
+
+    } // end chooseFingeringsRecursive
+
+    // A second ending is played after the common bar BEFORE the first ending,
+    // not after the final note of the first ending as in the printed ABC order.
+    // Apply this correction only to its first note. In particular, do not
+    // re-optimize the rest of the tune or modify the normal cost/tie rules.
+    function correctSecondEndingEntryFingerings(path, notes, noteToButtonMap) {
+        var entries = notes.secondEndingEntries || [];
+        for (var e = 0; e < entries.length; ++e) {
+            var pair = entries[e];
+            var entryState = path.states[pair.entryNoteIndex + 1]; // root at 0
+            var beforeFirst = path.states[pair.beforeFirstNoteIndex + 1];
+            var afterEntry = path.states[pair.entryNoteIndex + 2];
+            if (!entryState || !beforeFirst) continue;
+
+            var entryNote = notes[pair.entryNoteIndex];
+            var buttons = noteToButtonMap[entryNote.normalizedValue];
+            if (!buttons || !buttons.length) {
+                buttons = noteToButtonMap[respell(entryNote.normalizedValue)];
+            }
+            if (!buttons || !buttons.length) continue;
+
+            // Match the original solver's button cost and 100-point finger-hop
+            // penalty, but use the *played* predecessor at this one entry.
+            // Preserve the original button when costs are equal.
+            var localCost = function (button) {
+                return button.cost +
+                    (isHop(beforeFirst.button, button) ? 100 : 0) +
+                    (afterEntry && isHop(button, afterEntry.button) ? 100 : 0);
+            };
+            var chosen = entryState.button;
+            var chosenCost = localCost(chosen);
+            for (var b = 0; b < buttons.length; ++b) {
+                var button = buttons[b];
+                var candidateCost = localCost(button);
+                if (candidateCost < chosenCost) {
+                    chosen = button;
+                    chosenCost = candidateCost;
+                }
+            }
+            if (chosen !== entryState.button) {
+                entryState.button = chosen;
+                entryState.direction = findBellowsDirection(entryNote, chosen);
+            }
+        }
+    }
+
+    // On the first pass, a first ending leads back to the opening repeat.
+    // Correct only that ending's LAST note: the normal written-order solver
+    // mistakenly considers the first note of the second ending its successor.
+    // Keep the previous note, button costs, hop penalty and original tie choice.
+    function correctFirstEndingExitFingerings(path, notes, noteToButtonMap) {
+        var entries = notes.secondEndingEntries || [];
+        for (var e = 0; e < entries.length; ++e) {
+            var pair = entries[e];
+            if (pair.firstEndingLastNoteIndex == null ||
+                pair.repeatStartNoteIndex == null) continue;
+
+            var exitIndex = pair.firstEndingLastNoteIndex;
+            var exitState = path.states[exitIndex + 1]; // dummy root at 0
+            var previous = path.states[exitIndex];
+            var repeatStart = path.states[pair.repeatStartNoteIndex + 1];
+            if (!exitState || !previous || !repeatStart) continue;
+
+            var exitNote = notes[exitIndex];
+            var buttons = noteToButtonMap[exitNote.normalizedValue];
+            if (!buttons || !buttons.length) {
+                buttons = noteToButtonMap[respell(exitNote.normalizedValue)];
+            }
+            if (!buttons || !buttons.length) continue;
+
+            var localCost = function (button) {
+                return button.cost +
+                    (isHop(previous.button, button) ? 100 : 0) +
+                    (isHop(button, repeatStart.button) ? 100 : 0);
+            };
+            var chosen = exitState.button;
+            var chosenCost = localCost(chosen);
+            for (var b = 0; b < buttons.length; ++b) {
+                var button = buttons[b];
+                var candidateCost = localCost(button);
+                if (candidateCost < chosenCost) {
+                    chosen = button;
+                    chosenCost = candidateCost;
+                }
+            }
+            if (chosen !== exitState.button) {
+                exitState.button = chosen;
+                exitState.direction = findBellowsDirection(exitNote, chosen);
+            }
+        }
+    }
+
+    // When the entire tune is played again, its final note leads directly
+    // back to the FIRST note, including when the tune ends in a second ending.
+    // Leave every other selected fingering unchanged, and keep original ties.
+    // A written repeat-close (:|) has TWO played exits: back to its matched
+    // repeat opening on the first pass, then onward on the subsequent pass.
+    // This targeted pass adjusts only the note immediately before :|.
+    // First endings remain under the dedicated first-ending correction; the
+    // following [2 note is not their played successor on the first pass.
+    function correctStandardRepeatExitFingerings(path, notes, noteToButtonMap) {
+        var exits = notes.standardRepeatExits || [];
+        var pairs = notes.secondEndingEntries || [];
+        for (var e = 0; e < exits.length; ++e) {
+            var exit = exits[e];
+            var index = exit.exitNoteIndex;
+            if (index < 0 || index >= notes.length) continue;
+            // Keep the established first-ending patch in sole control of these notes.
+            var isFirstEndingExit = pairs.some(function(pair) {
+                return pair.firstEndingLastNoteIndex === index;
+            });
+            if (isFirstEndingExit) continue;
+
+            var exitState = path.states[index + 1];
+            var repeatState = path.states[exit.repeatStartNoteIndex + 1];
+            var nextState = exit.nextNoteIndex < notes.length ? path.states[exit.nextNoteIndex + 1] : null;
+            if (!nextState && index === notes.length - 1) nextState = path.states[1];
+            var previous = index > 0 ? path.states[index] : null;
+            // A one-note second ending skips the intervening first-ending notes.
+            for (var p = 0; p < pairs.length; ++p) {
+                if (pairs[p].entryNoteIndex === index) {
+                    previous = path.states[pairs[p].beforeFirstNoteIndex + 1];
+                    break;
+                }
+            }
+            if (!exitState || !repeatState || !previous) continue;
+            var note = notes[index];
+            var buttons = noteToButtonMap[note.normalizedValue];
+            if (!buttons || !buttons.length) buttons = noteToButtonMap[respell(note.normalizedValue)];
+            if (!buttons || !buttons.length) continue;
+
+            // A final :| can lead either into its section repeat or into the
+            // start of the entire tune. If no button avoids both finger hops,
+            // explicitly prefer the section-repeat transition.
+            var finalRepeat = index === notes.length - 1;
+            var allowsBoth = false;
+            for (var b = 0; b < buttons.length; ++b) {
+                if (!isHop(buttons[b], repeatState.button) &&
+                    (!nextState || !isHop(buttons[b], nextState.button))) {
+                    allowsBoth = true;
+                    break;
+                }
+            }
+            var localCost = function(button) {
+                var predecessorHop = isHop(previous.button, button) ? 100 : 0;
+                var repeatHop = isHop(button, repeatState.button) ? 100 : 0;
+                var continuationHop = nextState && isHop(button, nextState.button) ? 100 : 0;
+                if (finalRepeat && !allowsBoth) {
+                    // Repeat jump wins only when both successor paths cannot be smooth.
+                    return repeatHop * 1000 + button.cost + predecessorHop + continuationHop;
+                }
+                return button.cost + predecessorHop + repeatHop + continuationHop;
+            };
+            var chosen = exitState.button;
+            var bestCost = localCost(chosen);
+            for (var c = 0; c < buttons.length; ++c) {
+                var candidate = buttons[c];
+                var candidateCost = localCost(candidate);
+                if (candidateCost < bestCost) {
+                    chosen = candidate;
+                    bestCost = candidateCost;
+                }
+            }
+            if (chosen !== exitState.button) {
+                exitState.button = chosen;
+                exitState.direction = findBellowsDirection(note, chosen);
+            }
+        }
+    }
+
+    function correctTuneLoopExitFingering(path, notes, noteToButtonMap) {
+        if (notes.length < 2) return;
+
+        var lastIndex = notes.length - 1;
+        // If the tune itself ends at :|, the repeat-aware correction has
+        // already evaluated both the section restart and tune restart.
+        if ((notes.standardRepeatExits || []).some(function(exit) {
+            return exit.exitNoteIndex === lastIndex;
+        })) return;
+        var finalState = path.states[lastIndex + 1]; // dummy root at 0
+        var previous = path.states[lastIndex];
+        var firstState = path.states[1];
+
+        // If the final note is ALSO the first note of a second ending,
+        // the first ending is skipped on that pass. Its actual predecessor
+        // is the common note immediately BEFORE the first ending.
+        // Otherwise keep the immediate written predecessor unchanged.
+        var entries = notes.secondEndingEntries || [];
+        for (var e = 0; e < entries.length; ++e) {
+            if (entries[e].entryNoteIndex === lastIndex) {
+                var precedingIndex = entries[e].beforeFirstNoteIndex;
+                if (precedingIndex >= 0 && precedingIndex < lastIndex) {
+                    previous = path.states[precedingIndex + 1];
+                }
+                break;
+            }
+        }
+        if (!finalState || !previous || !firstState) return;
+
+        var finalNote = notes[lastIndex];
+        var buttons = noteToButtonMap[finalNote.normalizedValue];
+        if (!buttons || !buttons.length) {
+            buttons = noteToButtonMap[respell(finalNote.normalizedValue)];
+        }
+        if (!buttons || !buttons.length) return;
+
+        // Use the existing button cost and 100-point same-finger hop cost.
+        // Only the final note is reconsidered, retaining the original
+        // selection when there is no strictly lower-cost alternative.
+        var localCost = function (button) {
+            return button.cost +
+                (isHop(previous.button, button) ? 100 : 0) +
+                (isHop(button, firstState.button) ? 100 : 0);
+        };
+        var chosen = finalState.button;
+        var chosenCost = localCost(chosen);
+        for (var b = 0; b < buttons.length; ++b) {
+            var candidate = buttons[b];
+            var candidateCost = localCost(candidate);
+            if (candidateCost < chosenCost) {
+                chosen = candidate;
+                chosenCost = candidateCost;
+            }
+        }
+        if (chosen !== finalState.button) {
+            finalState.button = chosen;
+            finalState.direction = findBellowsDirection(finalNote, chosen);
+        }
+    }
+
+    // Replaces parts of the given string with '*'
+    function sanitizeString(input, start, len) {
+        var s = "";
+        for (var i = 0; i < len; ++i) { s += "*"; }
+        return input.substr(0, start) + s + input.substr(start + len);
+    }
+
+
+    // Resolve body and inline K: changes in source order, without altering ABC offsets.
+    // Quoted chords, decorations, comments, headers and text blocks are not key changes.
+    function collectFingeringKeyChanges(abc, parseKey) {
+        var changes = [];
+        var lineRegex = /[^\r\n]*(?:\r\n|\r|\n|$)/g;
+        var lineMatch, inTextBlock = false;
+        function addChange(index, value) {
+            var signature = parseKey("K:" + value.replace(/%.*/, "").trim());
+            if (!signature) throw new Error("Unknown or unsupported key change: K:" + value.trim());
+            changes.push({ index: index, signature: signature });
+        }
+        while ((lineMatch = lineRegex.exec(abc)) && lineMatch[0].length) {
+            var line = lineMatch[0].replace(/[\r\n]+$/, "");
+            if (/^[ \t]*%%begintext\b/i.test(line)) { inTextBlock = true; continue; }
+            if (/^[ \t]*%%endtext\b/i.test(line)) { inTextBlock = false; continue; }
+            if (inTextBlock || /^[ \t]*%/.test(line)) continue;
+            var field = /^[ \t]*K[ \t]*:[ \t]*(.*)$/i.exec(line);
+            if (field) { addChange(lineMatch.index, field[1]); continue; }
+            if (/^[ \t]*[A-Za-z][ \t]*:/.test(line)) continue;
+            for (var i = 0; i < line.length; i++) {
+                var ch = line[i];
+                if (ch === "%") break;
+                if (ch === '"' || ch === "!" || ch === "+") {
+                    var endDecoration = line.indexOf(ch, i + 1);
+                    if (endDecoration < 0) break;
+                    i = endDecoration;
+                    continue;
+                }
+                if (ch === "[") {
+                    var inline = /^\[\s*K\s*:\s*([^\]]*)\]/i.exec(line.slice(i));
+                    if (inline) {
+                        addChange(lineMatch.index + i, inline[1]);
+                        i += inline[0].length - 1;
+                    }
+                }
+            }
+        }
+        return changes;
+    }
+
+    // Returns an array of Notes from the ABC string input
+    function getAbcNotes(input) {
+
+        var sanitizedInput = input;
+        var headerRegex = /^\w:.*$/mg;
+        var x;
+        while (x = headerRegex.exec(input)) {
+            sanitizedInput = sanitizeString(sanitizedInput, x.index, x[0].length);
+        }
+
+        // Sanitize chord markings
+        var searchRegExp = /"[^"]*"/gm
+        while (m = searchRegExp.exec(sanitizedInput)) {
+            var start = m.index;
+            var end = start + m[0].length;
+            for (var index=start;index<end;++index){
+                sanitizedInput = sanitizedInput.substring(0, index) + '*' + sanitizedInput.substring(index + 1);
+            }
+        }
+
+        // Sanitize in-abc chords in brackets
+        searchRegExp = /\[[^\]|]*\]/g
+        while (m = searchRegExp.exec(sanitizedInput)) {
+            var start = m.index;
+            var end = start + m[0].length;
+            for (var index=start;index<end;++index){
+                sanitizedInput = sanitizedInput.substring(0, index) + '*' + sanitizedInput.substring(index + 1);
+            }
+        }  
+
+        // Sanitize !*! style annotations
+        searchRegExp = /![^!\n]*!/gm 
+        while (m = searchRegExp.exec(sanitizedInput)) {
+            var start = m.index;
+            var end = start + m[0].length;
+            for (var index=start;index<end;++index){
+                sanitizedInput = sanitizedInput.substring(0, index) + '*' + sanitizedInput.substring(index + 1);
+            }
+        }
+
+        // Sanitize multi-line comments
+        searchRegExp = /^%%begintext((.|\n)*)%%endtext/gm
+        while (m = searchRegExp.exec(sanitizedInput)) {
+            var start = m.index;
+            var end = start + m[0].length;
+            for (var index=start;index<end;++index){
+                sanitizedInput = sanitizedInput.substring(0, index) + '*' + sanitizedInput.substring(index + 1);
+            }
+        }  
+
+        // Sanitize comments
+        searchRegExp = /^%.*$/gm
+        while (m = searchRegExp.exec(sanitizedInput)) {
+            var start = m.index;
+            var end = start + m[0].length;
+            for (var index=start;index<end;++index){
+                sanitizedInput = sanitizedInput.substring(0, index) + '*' + sanitizedInput.substring(index + 1);
+            }
+        }    
+
+        // Sanitize !
+        sanitizedInput = sanitizedInput.replaceAll("!","*");
+
+        angloLog("orginal input:\n" + input);
+        angloLog("sanitized input:\n" + sanitizedInput);
+
+        var keyChanges = collectFingeringKeyChanges(input, findKeySignature);
+        var nextKeyChange = 0;
+
+        // Find all the notes
+        var regex = /([=^_]?[a-gA-G][',]?|\|)/g;
+        var notes = [];
+        var m;
+        while (m = regex.exec(sanitizedInput)) {
+            while (nextKeyChange < keyChanges.length &&
+                   keyChanges[nextKeyChange].index <= m.index) {
+                keySignature = keyChanges[nextKeyChange++].signature;
+            }
+            var unNormalizedValue = m[1];
+            if (unNormalizedValue == "|") {
+                keySignature.accidentalFlats = "";
+                keySignature.accidentalSharps = "";
+                keySignature.accidentalNaturals = "";
+            } else {
+                var normalizedValue = normalize(unNormalizedValue);
+                angloLog("UnNormalized=" + unNormalizedValue + " normalized=" + normalizedValue);
+                notes.push(new Note((m.index), unNormalizedValue, normalizedValue));
+            }
+        }
+
+        // Record only simple, paired [1 / [2 or |1 / |2 endings. The
+        // sanitized text excludes headers, quoted chords, and annotations,
+        // while all indexes still refer to the original input.
+        var endingMarkers = /(?:\[\s*([12])|\|\s*([12]))(?![0-9,\-])/g;
+        var pendingFirst = -1;
+        var entries = [];
+        while (m = endingMarkers.exec(sanitizedInput)) {
+            var number = m[1] || m[2];
+            if (number == '1') {
+                pendingFirst = m.index;
+            } else if (pendingFirst >= 0) {
+                var beforeFirst = -1;
+                var firstSecondNote = -1;
+                for (var n = 0; n < notes.length; ++n) {
+                    if (notes[n].index < pendingFirst) beforeFirst = n;
+                    if (firstSecondNote < 0 && notes[n].index >= m.index + m[0].length) {
+                        firstSecondNote = n;
+                    }
+                }
+                if (beforeFirst >= 0 && firstSecondNote >= 0) {
+                    var pair = { beforeFirstNoteIndex: beforeFirst,
+                                 entryNoteIndex: firstSecondNote };
+
+                    // Only identify an exit when this first ending is followed
+                    // by a repeat-close (:|). Find its matching explicit |:
+                    // opener after any earlier :|, so a different tune part's
+                    // repeat cannot accidentally become the target.
+                    var between = sanitizedInput.slice(pendingFirst, m.index + m[0].length);
+                    if (/:\|/.test(between)) {
+                        var latestClose = -1;
+                        var closing = /:\|/g;
+                        var match;
+                        while ((match = closing.exec(sanitizedInput.slice(0, pendingFirst))) !== null) {
+                            latestClose = match.index;
+                        }
+                        var latestOpen = -1;
+                        var opening = /\|:/g;
+                        while ((match = opening.exec(sanitizedInput.slice(0, pendingFirst))) !== null) {
+                            if (match.index > latestClose) latestOpen = match.index;
+                        }
+                        // If this is the first repeated section and no |:
+                        // is written, ABC uses the beginning of the music as
+                        // an implicit repeat start.
+                        if (latestOpen >= 0 || latestClose < 0) {
+                            var repeatStartNote = latestOpen < 0 ? 0 : -1;
+                            var firstEndingLastNote = -1;
+                            for (var k = 0; k < notes.length; ++k) {
+                                if (latestOpen >= 0 && repeatStartNote < 0 &&
+                                    notes[k].index >= latestOpen + 2 &&
+                                    notes[k].index < pendingFirst) repeatStartNote = k;
+                                if (notes[k].index >= pendingFirst && notes[k].index < m.index)
+                                    firstEndingLastNote = k;
+                            }
+                            if (repeatStartNote >= 0 && firstEndingLastNote >= 0 &&
+                                firstEndingLastNote > beforeFirst) {
+                                pair.repeatStartNoteIndex = repeatStartNote;
+                                pair.firstEndingLastNoteIndex = firstEndingLastNote;
+                            }
+                        }
+                    }
+                    entries.push(pair);
+                }
+                pendingFirst = -1;
+            }
+        }
+        notes.secondEndingEntries = entries;
+        // Pair explicit |: / :| repeat markers, including :|: and implicit
+        // beginnings of a repeated part. Track actual closing-note locations;
+        // do not treat barlines inside annotations, headers, or comments as repeats.
+        var repeatExits = [];
+        var repeatOpenStack = [];
+        var repeatPartStart = 0;
+        var repeatMarkers = /:\|:|\|:|:\|/g;
+        while (m = repeatMarkers.exec(sanitizedInput)) {
+            var token = m[0];
+            var markerIndex = m.index;
+            if (token === '|:') {
+                repeatOpenStack.push(markerIndex + token.length);
+                continue;
+            }
+            var exitNoteIndex = -1;
+            var nextNoteIndex = notes.length;
+            for (var r = 0; r < notes.length; ++r) {
+                if (notes[r].index < markerIndex) exitNoteIndex = r;
+                else { nextNoteIndex = r; break; }
+            }
+            var openIndex = repeatOpenStack.length ? repeatOpenStack.pop() : repeatPartStart;
+            var repeatStartNoteIndex = -1;
+            for (var s = 0; s < notes.length; ++s) {
+                if (notes[s].index >= openIndex && notes[s].index < markerIndex) {
+                    repeatStartNoteIndex = s;
+                    break;
+                }
+            }
+            if (repeatStartNoteIndex >= 0 && exitNoteIndex >= repeatStartNoteIndex) {
+                repeatExits.push({ exitNoteIndex: exitNoteIndex,
+                    repeatStartNoteIndex: repeatStartNoteIndex,
+                    nextNoteIndex: nextNoteIndex });
+            }
+            repeatPartStart = markerIndex + (token === ':|:' ? 3 : 2);
+            if (token === ':|:') repeatOpenStack.push(repeatPartStart);
+        }
+        notes.standardRepeatExits = repeatExits;
+
+        return notes;
+    }
+
+    function respell(note) {
+        var respellings = {
+            "_A": "^G",
+            "^A": "_B",
+            "_D": "^C",
+            "^D": "_E",
+            "_E": "^D",
+            "_G": "^F",
+            "_F": "E",
+            "^E": "F"
+        };
+
+        for (var x in respellings) {
+            if (note.includes(x)) {
+                return note.replace(x, respellings[x]);
+            }
+            if (note.includes(x.toLowerCase())) {
+                return note.replace(x.toLowerCase(), respellings[x].toLowerCase());
+            }
+        }
+
+        // no replacement performed
+        return note;
+    }
+
+    function respellNormalized(note) {
+        var ret = note;
+
+        var respellings = {
+            "_A": "^G",
+            "^A": "_B",
+            "_D": "^C",
+            "^D": "_E",
+            "_E": "^D", 
+            "_G": "^F",
+            "_F": "E",
+            "^E": "F"
+        };
+
+        for (var x in respellings) {
+            if (ret.includes(x)) {
+                return ret.replace(x, respellings[x]);
+            }
+            if (ret.includes(x.toLowerCase())) {
+                return ret.replace(x.toLowerCase(), respellings[x].toLowerCase());
+            }
+        }
+
+        // No replacements performed
+        return ret;
+    }
+
+    // Normalizes the given note string, given the key signature.
+    function normalize(value) {
+
+        var i = value.search(/[A-G]/i);
+        if (i == -1) {
+            angloLog("Failed to find basename for value!");
+            return value;
+        }
+        var baseName = value.substr(i, 1).toUpperCase();
+
+        // Does it have a natural?
+        if (value.substr(0, 1) == "=") {
+            keySignature.accidentalFlats = keySignature.accidentalFlats.replace(baseName, "");
+            keySignature.accidentalSharps = keySignature.accidentalSharps.replace(baseName, "");
+            keySignature.accidentalNaturals += baseName;
+            return value.substr(1);
+        }
+
+        // Does it already have an accidental?
+        if (value.substr(0, 1) == "_") {
+            keySignature.accidentalFlats += baseName;
+            keySignature.accidentalSharps = keySignature.accidentalSharps.replace(baseName, "");
+            keySignature.accidentalNaturals = keySignature.accidentalNaturals.replace(baseName, "");
+            return value;
+        }
+
+        if (value.substr(0, 1) == "^") {
+            keySignature.accidentalFlats = keySignature.accidentalFlats.replace(baseName, "");
+            keySignature.accidentalNaturals = keySignature.accidentalNaturals.replace(baseName, "");
+            keySignature.accidentalSharps += baseName;
+            return value;
+        }
+
+        // Transform to key signature
+        if (keySignature.accidentalNaturals.search(baseName) != -1) {
+            return value;
+        }
+
+        if (keySignature.accidentalSharps.search(baseName) != -1) return "^" + value;
+        if (keySignature.accidentalFlats.search(baseName) != -1) return "_" + value;
+        if (keySignature.sharps.search(baseName) != -1) return "^" + value;
+        if (keySignature.flats.search(baseName) != -1) return "_" + value;
+
+        return value;
+    }
+
+    // Sorts the button entries in the given note->button map, with lowest cost first
+    function sortButtonMap(noteToButtonMap) {
+        for (var note in noteToButtonMap) {
+            var buttons = noteToButtonMap[note];
+            buttons.sort(function(a, b) { return a.cost - b.cost; });
+        }
+    }
+
+    // Given a button->note map, generate the corresponding note->button map.
+    function generateNoteToButtonMap(buttonToNoteMap) {
+
+        var noteMap = {};
+
+        for (var buttonName in buttonToNoteMap) {
+
+            var notes = buttonToNoteMap[buttonName].notes;
+
+            if (notes == null) {
+                angloLog("Failed to find entry for button " + b);
+                continue;
+            }
+
+            notes.forEach(function(v) {
+
+                if (noteMap[v] == null) {
+                    noteMap[v] = [buttonToNoteMap[buttonName]];
+                } else {
+                    noteMap[v].push(buttonToNoteMap[buttonName]);
+                }
+
+                v = respell(v);
+
+                if (noteMap[v] == null) {
+                    noteMap[v] = [buttonToNoteMap[buttonName]];
+                } else {
+                    noteMap[v].push(buttonToNoteMap[buttonName]);
+                }
+
+            });
+
+        }
+
+        return noteMap;
+    }
+
+    //
+    // Count the tunes in the text area
+    //
+    function angloCountTunes(theABC) {
+        var theNotes = theABC;
+        var theTunes = theNotes.split(/^X:.*$/gm);
+        var nTunes = theTunes.length - 1;
+        return nTunes;
+    }
+
+    // Glyphs for bellows push and draw indications
+    var PUSH_NAME = "↓";
+    var DRAW_NAME = "↑";
+
+    //
+    // Generate Anglo Concertina Tablature
+    window.solveAngloTune = function(abc, system, fingeringStyle) {
+        gInjectTab_ConcertinaStyle = system === "wheatstone" ? 1 : 0;
+        gInjectTab_ConcertinaFingering = fingeringStyle === "cross-cpush" ? 2 : (fingeringStyle === "cross" ? 1 : 0);
+        PUSH_NAME = "push";
+        DRAW_NAME = "draw";
+        setButtonToNoteMap();
+        keySignature = findKeySignature(abc);
+        if (keySignature == null) throw new Error("Unknown or unsupported key signature.");
+        var notes = getAbcNotes(abc);
+        var noteToButtonMap = generateNoteToButtonMap(buttonToNoteMap);
+        sortButtonMap(noteToButtonMap);
+        var stateTree = generateStateTree(notes, noteToButtonMap);
+        var path = chooseFingerings(stateTree);
+
+        if (path != null) {
+            // Preserve the original fingering path except at the two repeat boundaries.
+            correctSecondEndingEntryFingerings(path, notes, noteToButtonMap);
+            correctFirstEndingExitFingerings(path, notes, noteToButtonMap);
+            correctStandardRepeatExitFingerings(path, notes, noteToButtonMap);
+            correctTuneLoopExitFingering(path, notes, noteToButtonMap);
+        }
+        if (!path) throw new Error("No fingering solution could be generated.");
+        var states = path.states.slice(1);
+        if (states.length !== notes.length) throw new Error("Internal fingering length mismatch.");
+        return states.map(function(state, i) {
+            return {
+                index: i + 1,
+                abcIndex: notes[i].index,
+                abcNote: notes[i].unNormalizedValue,
+                normalizedNote: notes[i].normalizedValue,
+                button: state.button.name,
+                direction: state.direction
+            };
+        });
+    };
+    return window.solveAngloTune(theABC, gInjectTab_ConcertinaStyle ? "wheatstone" : "jeffries",
+        gInjectTab_ConcertinaFingering === 2 ? "cross-cpush" : (gInjectTab_ConcertinaFingering === 1 ? "cross" : "onrow"));
+};
+
+</script>
+<script>
+const angloFingeringMode = style => style === "cross-cpush" ? 2 : style === "cross" ? 1 : 0;
+const angloFingeringLabel = style => style === "cross-cpush" ? "Cross-row (C5 on C-row push)" : style === "cross" ? "Cross-row (C5 on G-row draw)" : "On-Row";
+
+
+const $ = id => document.getElementById(id);
+const SUPPRESS_WATERMARK = new URLSearchParams(location.search).get("nowatermark") === "1";
+let loadedABC = "";
+let loadedFileName = "";
+const PUSH_COLOR = "#d60062";
+const DRAW_COLOR = "#009e73";
+
+const PREF_SYSTEM_KEY = "abcAngloFingeringSystem";
+const PREF_STYLE_KEY = "abcAngloFingeringStyle";
+const PREF_LEVEL_KEY = "abcAngloFingeringLevel";
+const LEVEL_VALUES = new Set(["none", "Introductory", "Very Easy", "Easy", "Moderate", "Moderately Hard", "Hard", "Very Hard", "Advanced", "Expert"]);
+function restoreLevelPreference() {
+  let level = "none";
+  try {
+    const saved = localStorage.getItem(PREF_LEVEL_KEY);
+    if (LEVEL_VALUES.has(saved)) level = saved;
+  } catch (_) {}
+  $("level").value = level;
+}
+function saveLevelPreference() {
+  try { localStorage.setItem(PREF_LEVEL_KEY, $("level").value); } catch (_) {}
+}
+function restoreFingeringPreferences() {
+  let system = "jeffries", style = "cross";
+  try {
+    const savedSystem = localStorage.getItem(PREF_SYSTEM_KEY);
+    const savedStyle = localStorage.getItem(PREF_STYLE_KEY);
+    if (savedSystem === "jeffries" || savedSystem === "wheatstone") system = savedSystem;
+    if (savedStyle === "onrow" || savedStyle === "cross" || savedStyle === "cross-cpush") style = savedStyle;
+  } catch (_) {}
+  $("system").value = system;
+  $("style").value = style;
+}
+function saveFingeringPreferences() {
+  try {
+    localStorage.setItem(PREF_SYSTEM_KEY, $("system").value);
+    localStorage.setItem(PREF_STYLE_KEY, $("style").value);
+  } catch (_) {}
+}
+restoreFingeringPreferences();
+$("system").addEventListener("change", saveFingeringPreferences);
+$("style").addEventListener("change", saveFingeringPreferences);
+restoreLevelPreference();
+$("level").addEventListener("change", saveLevelPreference);
+
+async function showInstructions() {
+  const html = `
+    <h2>Instructions</h2>
+     <p class="help-version-subtitle" style="margin:-6px 0 18px;text-align:center;color:#61717a;font-size:.9rem;font-weight:600">Version 1.9</p>
+
+    <p>This tool creates a sequence of JPEG fingering diagrams from one or more ABC tunes for a 30-button Anglo concertina.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>1. Open an ABC file</h3>
+    <p>Click <b>Browse</b> and select an <b>.abc</b> or text file containing one or more ABC tunes.</p>
+    <p>Files without recognizable tunes leave the Generate button disabled.</p>
+    <p>The first <b>T:</b> field in each tune is used as the tune name.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>2. Choose the fingering system</h3>
+    <p>Select <b>Jeffries</b> or <b>Wheatstone</b>.</p>
+    <p>This selects the concertina button layout used when solving and drawing the fingering diagrams.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>3. Choose the fingering style</h3>
+    <p>Select <b>On-Row</b>, <b>Cross-row (C5 on G-row draw)</b>, or <b>Cross-row (C5 on C-row push)</b>.</p>
+    <p>The tool remembers your most recent fingering system and style in this browser.</p>
+    <p>The initial defaults are <b>Jeffries</b> and <b>Cross-row (C5 on G-row draw)</b>.</p>
+    <p>The fingering solution descriptions below are relative to C/G tuning.</p>
+    <p><strong>On-Row:</strong></p>
+    <p>Jim Van Donsel's original fingering solution, favors center row:</p>
+    <p>Favors playing D' and E' on the right-side C-row.</p>
+    <p>For Jeffries-style instruments:</p>
+    <p>Favors right-side top-row 2nd button for C#' and D#'.</p>
+    <p><strong>Cross-row (C5 on G-row draw):</strong></p>
+    <p>A cross-row fingering solution favoring D5 and E5 on the left-side G-row, B4 on the right-side C-row first button draw, and C5 on the left-side G-row fourth button draw.</p>
+    <p>For Jeffries-style instruments, favors the right-side top-row 2nd button for C#5 and D#5.</p>
+    <p><strong>Cross-row (C5 on C-row push):</strong></p>
+    <p>A cross-row fingering solution favoring D5 and E5 on the left-side G-row, B4 on the right-side C-row first button draw, and C5 on the right-side C-row first button push.</p>
+    <p>For Jeffries-style instruments, favors the right-side top-row 2nd button for C#5 and D#5.</p>
+    <p>These are preferences, not mandatory fingerings; finger transitions are also considered.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>4. Choose a difficulty level (optional)</h3>
+    <p>Use the <b>Level to show on tune</b> menu to add a difficulty label to the bottom-left corner of every generated JPEG, such as <b>Level: Easy</b>.</p>
+    <p>Choices are <b>Introductory, Very Easy, Easy, Moderate, Moderately Hard, Hard, Very Hard, Advanced,</b> and <b>Expert</b>.</p>
+    <p>The label is applied to all images in the export; the tool does not estimate difficulty automatically.</p>
+    <p>The default is <b>None</b>, which draws no level label.</p>
+    <p>Your choice is remembered in this browser using local storage.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>5. Fingering diagrams and note display</h3>
+    <p>In each image the selected button is fully visible, while the other buttons are dimmed.</p>
+    <p>The played half of the button has a translucent red <b>Push</b> or green <b>Draw</b> tint and an outline.</p>
+    <p>A direction arrow with a matching-color Push or Draw label appears between the two button groups.</p>
+    <p>The current note is always shown on a musical staff centered below the button board.</p>
+    <p>Button labels and the current-note name use the following note naming:</p>
+    <p><b>C</b> for middle C, apostrophes for higher octaves (such as <b>C'</b>), and commas for lower octaves (such as <b>C,</b>).</p>
+    <p>Sharps and flats follow the tune's key and mode, including Major, Minor, Mixolydian, and Dorian.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>6. Generate the images</h3>
+    <p>Click <b>Generate JPEG Images and Save ZIP</b>.</p>
+    <p>The Anglo fingering solver determines the default button and bellows direction for each note.</p>
+    <p>If the ABC contains compatible Anglo Concertina tablature annotations created by ABC Transcription Tools or the ABC Anglo Concertina Fingering Player, those annotations override the automatic fingering for their individual notes.</p>
+    <p>Notes without an override continue to use the selected automatic On-Row or Cross-Row solution.</p>
+    <p>When any manual tablature overrides are found in a tune, every image for that tune shows <b>+ Overrides</b> after the fingering style at the upper right.</p>
+    <p>This indicator is evaluated separately for each tune.</p>
+    <p>Repeats and alternate first/second endings are always expanded into playing order.</p>
+    <p>Each repeated part starts with its own first pass, even when the preceding part ends with a second ending.</p>
+    <p>Each exported image represents one note actually played, including repeated notes.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>7. Part and repeat labels</h3>
+    <p>Each image identifies its <b>A, B, C</b> (etc.) part and note position.</p>
+    <p>For a part played more than once, the label includes the pass, such as <b>A Part - 1st Repeat - Note 32 of 56</b>.</p>
+    <p>For a part played only once, it reads <b>A Part - Note 32 of 56</b>.</p>
+    <p>Part boundaries are inferred from repeat sections and double barlines (<b>||</b>, <b>[|</b>, <b>|]</b>).</p>
+    <p>First and second endings belong to the same part.</p>
+    <p>Each pass counts only the notes actually played on that pass; alternate endings are excluded.</p>
+    <p>The Jeffries/Wheatstone layout and On-Row/Cross-Row solution appear at upper right.</p>
+    <p>For tunes without explicit part separators, the complete tune is treated as the A part.</p>
+    <p>Unusual or ambiguous repeat notation may require checking the generated labels.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>8. File names and ZIP file</h3>
+    <p>JPEG filenames include the tune title, part letter, two-digit repeat pass, and three-digit note number within that pass, for example <b>Cooleys_A_01_001.jpg</b>, <b>Cooleys_A_02_001.jpg</b>, and <b>Cooleys_B_01_001.jpg</b>.</p>
+    <p>Alphabetical filename sorting follows the detected part and repeat order.</p>
+    <p>No global playback sequence number is added.</p>
+    <p>If multiple tunes have the same filename-safe title, each version receives a three-digit prefix to prevent JPEG filenames from colliding.</p>
+    <p>For example, the first version uses <b>001_Cooleys_A_01_001.jpg</b> and the second uses <b>002_Cooleys_A_01_001.jpg</b>.</p>
+    <p>Tunes with unique titles have no prefix.</p>
+    <p>For a single tune, the suggested ZIP name contains the tune name, concertina system, and fingering style, for example <b>Kesh_Jeffries_Cross-Row.zip</b>.</p>
+    <p>For multiple tunes, the name begins with <b>Multiple</b>, for example <b>Multiple_Jeffries_Cross-Row.zip</b>.</p>
+    <p>The ZIP filename is shown before saving and may be edited.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>ABC Anglo Concertina Fingering Player</h3>
+    <p>
+      If you would like to play tunes in realtime using a real concertina sound and the same options and fingering graphics as this tool, check out the:
+    </p>
+    <p style="text-align: center">
+      <a href="https://michaeleskin.com/tools/abc-anglo-concertina-fingering-player.html" target="_blank" rel="noopener noreferrer">ABC Anglo Concertina Fingering Player</a>
+    </p>    
+    
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>Removing the Visual Design Watermark</h3>
+    <p>By default, each exported fingering diagram displays a small <i>Visual design by Ephraim Schafli</i> watermark in the lower-right corner.</p>
+    <p>To suppress the watermark, add <b>nowatermark=1</b> to the tool URL.</p>
+    <p>For example, use <b>?nowatermark=1</b> when it is the first URL parameter, or <b>&amp;nowatermark=1</b> when other URL parameters are already present.</p>
+    
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3>Credits</h3>
+    <p>The visual design of the exported fingering diagrams was inspired by several Anglo Concertina "Play Along" instructional videos by Ephraim Schafli.</p>
+
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+    <h3 style="text-align: center">About</h3>
+    <p style="text-align: center">
+      <br/>This tool was created by
+      <a href="https://michaeleskin.com" target="_blank" rel="noopener noreferrer">Michael Eskin</a>
+      <br/><br/>
+      If you find it useful, please consider a contribution via<br/><br/>
+      <a href="https://michaeleskin.com/abctools/tipjars.html" target="_blank" rel="noopener noreferrer">Support Michael Eskin's Music Tools</a>
+      <br/><br/>
+    </p>    
+    <hr style="border:0;border-top:1px solid #c5c5c5;margin:18px 0">
+  `;
+
+  await DayPilot.Modal.alert(html, {
+    theme: "modal_instructions",
+    top: 50,
+    width: 700,
+    height: Math.min(620, Math.max(360, window.innerHeight - 48)),
+    okText: "OK"
+  });
+}
+
+$("instructionsBtn").addEventListener("click", showInstructions);
+
+const BASE = {
+  common: {
+    L1a:["E,","F,"],L2a:["A,","_B,"],L3a:["^C","^D"],L4a:["A","G"],L5a:["^G","_B"],
+    L1:["C,","G,"],L2:["G,","B,"],L3:["C","D"],L4:["E","F"],L5:["G","A"],
+    L6:["B,","A,"],L7:["D","^F"],L8:["G","A"],L9:["B","c"],L10:["d","e"],
+    R1:["c","B"],R2:["e","d"],R3:["g","f"],R4:["c'","a"],R5:["e'","b"],
+    R6:["g","^f"],R7:["b","a"],R8:["d'","c'"],R9:["g'","e'"],R10:["b'","^f'"]
+  },
+  jeffriesRx: {
+    R1a:["^d","^c"],R2a:["^c","^d"],R3a:["^g","g"],R4a:["^c'","_b"],R5a:["a","d'"]
+  },
+  wheatstoneRx: {
+    R1a:["^c","^d"],R2a:["a","g"],R3a:["^g","_b"],R4a:["^c'","_e'"],R5a:["a'","f'"]
+  }
+};
+
+function abcPitchToMidi(s){
+  if(!s||s==="x"||s==="z")return null;
+  const m=String(s).match(/^([_=^]*)([A-Ga-g])([,']*)$/);if(!m)return null;
+  const acc=m[1],letter=m[2],marks=m[3];let octave=letter===letter.toLowerCase()?5:4;
+  for(const ch of marks)octave+=ch==="'"?1:-1;
+  const pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[letter.toUpperCase()];
+  let delta=0;for(const ch of acc){if(ch==="^")delta++;else if(ch==="_")delta--;else if(ch==="=")delta=0}
+  return 12*(octave+1)+pc+delta;
+}
+
+// Choose enharmonic spelling from this tune's K: field only, matching the player.
+function keyTagPrefersFlats(abc){
+  const m=String(abc||"").match(/^K:[ \t]*([A-Ga-g])([#b]?)([^\r\n]*)$/m);
+  if(!m)return false;
+  const tonic=m[1].toUpperCase()+m[2];
+  const rest=String(m[3]||"").trim().toLowerCase();
+  const modeToken=(rest.match(/^([a-z]+)/)||["",""])[1];
+  let mode="major";
+  if(modeToken==="m"||modeToken.startsWith("min")||modeToken.startsWith("aeo"))mode="minor";
+  else if(modeToken.startsWith("dor"))mode="dorian";
+  else if(modeToken.startsWith("mix"))mode="mixolydian";
+  else if(modeToken===""||modeToken.startsWith("maj")||modeToken.startsWith("ion"))mode="major";
+  const majorFifths={"Cb":-7,"Gb":-6,"Db":-5,"Ab":-4,"Eb":-3,"Bb":-2,"F":-1,"C":0,"G":1,"D":2,"A":3,"E":4,"B":5,"F#":6,"C#":7};
+  if(!(tonic in majorFifths))return false;
+  const modalOffset={major:0,mixolydian:-1,dorian:-2,minor:-3}[mode]??0;
+  return majorFifths[tonic]+modalOffset<0;
+}
+function displayPitchClassName(midi,abc){
+  const n=Math.round(Number(midi));if(!Number.isFinite(n))return "";
+  const sharpNames=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  const flatNames=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+  return (keyTagPrefersFlats(abc)?flatNames:sharpNames)[(n%12+12)%12];
+}
+function displayStaffSpelling(midi,abc){
+  const n=Math.round(Number(midi)),pc=((n%12)+12)%12;
+  const sharp={0:["C",0],1:["C",1],2:["D",0],3:["D",1],4:["E",0],5:["F",0],6:["F",1],7:["G",0],8:["G",1],9:["A",0],10:["A",1],11:["B",0]};
+  const flat={0:["C",0],1:["D",-1],2:["D",0],3:["E",-1],4:["E",0],5:["F",0],6:["G",-1],7:["G",0],8:["A",-1],9:["A",0],10:["B",-1],11:["B",0]};
+  return (keyTagPrefersFlats(abc)?flat:sharp)[pc];
+}
+function abcPitchToScientific(s,abc,useGlyphs=false){
+  const midi=abcPitchToMidi(s);
+  if(midi==null)return s&&s!=="x"&&s!=="z"?String(s):"—";
+  let name=displayPitchClassName(midi,abc);
+  if(useGlyphs)name=name.replace(/#/g,"♯").replace(/b/g,"♭");
+  return name+(Math.floor(Math.round(midi)/12)-1);
+}
+
+// Match the Anglo Concertina Fingering Player's ABC-style octave notation.
+// Middle C is C; higher octaves use apostrophes and lower octaves commas.
+function midiToDisplayNoteName(midi,abc){
+  const n=Math.round(Number(midi));if(!Number.isFinite(n))return "—";
+  const octave=Math.floor(n/12)-1;
+  const suffix=octave===1?",,,":octave===2?",,":octave===3?",":octave===4?"":octave===5?"'":octave===6?"''":octave===7?"'''":"";
+  return displayPitchClassName(n,abc).replace(/#/g,"♯").replace(/b/g,"♭")+suffix;
+}
+function abcPitchToDisplayNoteName(s,abc){
+  const midi=abcPitchToMidi(s);
+  return midi==null?(s&&s!=="x"&&s!=="z"?String(s):"—"):midiToDisplayNoteName(midi,abc);
+}
+
+function mapFor(system) {
+  return Object.assign({}, BASE.common, system === "wheatstone" ? BASE.wheatstoneRx : BASE.jeffriesRx);
+}
+
+function stripChordSymbols(abc) {
+  // Strip quoted ABC chord symbols/annotations before the Anglo solver sees the tune.
+  // Preserve string length so source note indices remain stable if they are ever used.
+  return abc.replace(/"[^"\r\n]*"/g, function(m) { return " ".repeat(m.length); });
+}
+
+function splitTunes(abc) {
+  const lines = abc.replace(/\r\n?/g,"\n").split("\n");
+  const tunes = [];
+  let pre = [], cur = null;
+  for (const line of lines) {
+    if (/^X\s*:/.test(line)) {
+      if (cur) tunes.push(cur.join("\n").trim());
+      cur = [...pre, line];
+      pre = [];
+    } else if (cur) cur.push(line);
+    else pre.push(line);
+  }
+  if (cur) tunes.push(cur.join("\n").trim());
+  if (!tunes.length && abc.trim()) tunes.push(abc.trim());
+  return tunes.filter(Boolean);
+}
+
+// Only count tunes with a key declaration and at least one music note.
+// Ignore metadata, comments, quoted chords, and decoration text while checking.
+function validTunes(abc) {
+  return splitTunes(abc).filter(tune => {
+    const lines=tune.replace(/\r\n?/g,"\n").split("\n");
+    const keyIndex=lines.findIndex(line=>/^K\s*:\s*[A-G](?:b|#)?(?:(?:maj|minor|min|m|dor|mix|aeo|ion|phr|lyd|loc|exp)[a-z]*|\s|$)/i.test(line));
+    if(keyIndex<0)return false;
+    const music=lines.slice(keyIndex+1).filter(line=>
+      !/^\s*(?:%|[A-Za-z]:|$)/.test(line)
+    ).join("\n")
+      .replace(/%[^\n]*/g,"")
+      .replace(/"[^"\n]*"/g,"")
+      .replace(/![^!\n]*!/g,"")
+      .replace(/\[[^\]\n|]*\]/g,"");
+    return /(?:[=^_]?[A-Ga-g][,']*)/.test(music);
+  });
+}
+
+function firstTitle(tune, n) {
+  const m = tune.match(/^T:\s*(.*?)\s*$/m);
+  return (m && m[1].trim()) || `Tune ${n}`;
+}
+function sanitize(s) {
+  return String(s||"").normalize("NFKC").replace(/[\\/:*?"<>|]/g," ")
+    .replace(/[\x00-\x1f\x7f]/g," ").replace(/\s+/g," ").replace(/^\.+|[. ]+$/g,"").trim() || "tune";
+}
+function setStatus(s) { $("status").textContent = s; }
+
+/* Enhanced editable file-open behavior is installed below. */
+
+function buttonLayout() {
+  const leftX=[90,200,310,420,530], rightX=[750,860,970,1080,1190];
+  const ys=[210,345,480];
+  const ids=[
+    ["L1a","L2a","L3a","L4a","L5a","R1a","R2a","R3a","R4a","R5a"],
+    ["L1","L2","L3","L4","L5","R1","R2","R3","R4","R5"],
+    ["L6","L7","L8","L9","L10","R6","R7","R8","R9","R10"]
+  ];
+  const out={};
+  ids.forEach((row,r)=>row.forEach((id,c)=>out[id]={x:(c<5?leftX[c]:rightX[c-5]),y:ys[r]}));
+  return out;
+}
+const POS = buttonLayout();
+
+function drawButton(ctx,x,y,push,draw) {
+  const r=51;
+  ctx.save();
+  ctx.lineWidth=2; ctx.strokeStyle="#171717"; ctx.fillStyle="#fff";
+  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x-r,y); ctx.lineTo(x+r,y); ctx.stroke();
+  ctx.fillStyle="#111"; ctx.font="600 25px Arial, Helvetica, sans-serif";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(push,x,y-22); ctx.fillText(draw,x,y+23);
+  ctx.restore();
+}
+
+function drawBellowsDirectionArrow(ctx,direction){
+  // Match the Fingering Player: centered in the gap between the button groups.
+  // Push points down; Draw points up.
+  const x=640, top=282, bottom=408, stemHalf=10, headHalf=32, headHeight=41;
+  ctx.save();
+  ctx.fillStyle=direction==="push"?PUSH_COLOR:DRAW_COLOR;
+  ctx.beginPath();
+  if(direction==="push"){
+    ctx.moveTo(x-stemHalf,top);
+    ctx.lineTo(x+stemHalf,top);
+    ctx.lineTo(x+stemHalf,bottom-headHeight);
+    ctx.lineTo(x+headHalf,bottom-headHeight);
+    ctx.lineTo(x,bottom);
+    ctx.lineTo(x-headHalf,bottom-headHeight);
+    ctx.lineTo(x-stemHalf,bottom-headHeight);
+  }else{
+    ctx.moveTo(x,top);
+    ctx.lineTo(x+headHalf,top+headHeight);
+    ctx.lineTo(x+stemHalf,top+headHeight);
+    ctx.lineTo(x+stemHalf,bottom);
+    ctx.lineTo(x-stemHalf,bottom);
+    ctx.lineTo(x-stemHalf,top+headHeight);
+    ctx.lineTo(x-headHalf,top+headHeight);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.font="700 22px Arial, Helvetica, sans-serif";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText(direction==="push"?"PUSH":"DRAW",x,435);
+  ctx.restore();
+}
+
+function abcPitchToMidiForStaff(s){
+  if(!s||s==="x"||s==="z")return null;
+  const m=String(s).match(/^([_=^]*)([A-Ga-g])([,']*)$/);if(!m)return null;
+  const acc=m[1],letter=m[2],marks=m[3];let octave=letter===letter.toLowerCase()?5:4;
+  for(const ch of marks)octave+=ch==="'"?1:-1;
+  const pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[letter.toUpperCase()];
+  let delta=0;for(const ch of acc){if(ch==="^")delta++;else if(ch==="_")delta--;else if(ch==="=")delta=0}
+  return 12*(octave+1)+pc+delta;
+}
+function drawStaffNoteBelowBoard(ctx,item,tune){
+  if(!item)return;
+  const midi=abcPitchToMidiForStaff(item.normalizedNote||item.abcNote);if(midi==null)return;
+  const n=Math.round(midi);
+  const [letter,accidental]=displayStaffSpelling(n,tune),octave=Math.floor(n/12)-1,letterIndex={C:0,D:1,E:2,F:3,G:4,A:5,B:6}[letter];
+  const steps=(octave*7+letterIndex)-(4*7+2),bottomY=626,gap=10.5,y=bottomY-steps*(gap/2),cx=640;
+  ctx.save();ctx.strokeStyle="#17241c";ctx.fillStyle="#17241c";ctx.lineCap="round";
+  ctx.lineWidth=1.05;
+  for(let i=0;i<5;i++){const ly=bottomY-i*gap;ctx.beginPath();ctx.moveTo(cx-45,ly);ctx.lineTo(cx+45,ly);ctx.stroke()}
+  if(y>=bottomY+gap/2){for(let ly=bottomY+gap;ly<=y+1;ly+=gap){ctx.beginPath();ctx.moveTo(cx-14,ly);ctx.lineTo(cx+14,ly);ctx.stroke()}}
+  else if(y<=bottomY-4*gap-gap/2){for(let ly=bottomY-5*gap;ly>=y-1;ly-=gap){ctx.beginPath();ctx.moveTo(cx-14,ly);ctx.lineTo(cx+14,ly);ctx.stroke()}}
+  ctx.save();ctx.translate(cx,y);ctx.rotate(-18*Math.PI/180);ctx.beginPath();ctx.ellipse(0,0,7.8,5.4,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  if(accidental>0){const sx=cx-21,sy=y-1;ctx.lineWidth=1.3;[[sx-3,sy-10,sx-3,sy+10],[sx+3,sy-11,sx+3,sy+8],[sx-7,sy-3,sx+7,sy-5],[sx-7,sy+3,sx+7,sy+1]].forEach(a=>{ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);ctx.stroke()})}
+  else if(accidental<0){
+    // Draw the flat as geometry so browser/font glyph metrics cannot shift it.
+    const fx=cx-23,fy=y;ctx.lineWidth=2.1;ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.beginPath();ctx.moveTo(fx,fy-16);ctx.lineTo(fx,fy+9);ctx.moveTo(fx,fy-3);ctx.bezierCurveTo(fx+11,fy-9,fx+13,fy+1,fx,fy+8);ctx.stroke();
+  }
+  ctx.lineWidth=1.65;ctx.beginPath();if(steps>=4){ctx.moveTo(cx-7.1,y+1);ctx.lineTo(cx-7.1,y+31)}else{ctx.moveTo(cx+7.1,y-1);ctx.lineTo(cx+7.1,y-32)}ctx.stroke();
+  ctx.restore();
+}
+
+function makeCanvas(title, solution, item, system, style, playedIndex, tune) {
+  const c=document.createElement("canvas"); c.width=1280; c.height=670;
+  const ctx=c.getContext("2d");
+  ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle="#333"; ctx.textBaseline="alphabetic";
+
+  // Part-relative location at upper left; instrument settings at upper right.
+  ctx.font="400 18px Arial, Helvetica, sans-serif";
+  ctx.fillStyle="#555";
+  ctx.textAlign="left";
+  const location = item.partLocation || {name:"A",pass:1,index:playedIndex,total:solution.length};
+  const ordinal = n => n===1?"1st":n===2?"2nd":n===3?"3rd":`${n}th`;
+  const repeatLabel = location.partPasses > 1 ? ` - ${ordinal(location.pass)} Repeat` : "";
+  ctx.fillText(`${location.name} Part${repeatLabel} - Note ${location.index} of ${location.total}`,28,47);
+  ctx.textAlign="right";
+  ctx.fillText(`${system==="jeffries"?"Jeffries":"Wheatstone"} • ${angloFingeringLabel(style)}${solution.some(note=>note.injectedTabOverride)?" + Overrides":""}`,1252,47);
+
+  // Tune title centered at the top.
+  ctx.textAlign="center";
+  ctx.font="400 54px Arial, Helvetica, sans-serif";
+  ctx.fillStyle="#333";
+  ctx.fillText(title,640,62);
+
+  // Current note name prominently centered below the tune title.
+  const shownNote = abcPitchToDisplayNoteName(item.normalizedNote || item.abcNote,tune);
+  ctx.font="700 48px Arial, Helvetica, sans-serif";
+  ctx.fillStyle="#111";
+  ctx.fillText(shownNote,640,128);
+
+  const bm=mapFor(system);
+  const physicalButton=String(item.button||"").replace(/^L9a$/,"L9").replace(/^R1x$/,"R1");
+  Object.keys(POS).forEach(id=>{
+    const pair=bm[id]||["?","?"];
+    ctx.save();
+    if(id!==physicalButton)ctx.globalAlpha=.35;
+    drawButton(ctx,POS[id].x,POS[id].y,abcPitchToDisplayNoteName(pair[0],tune),abcPitchToDisplayNoteName(pair[1],tune));
+    ctx.restore();
+  });
+  const p=POS[physicalButton];
+  if(p){
+    // Repaint the active button at full opacity, then apply the Player's
+    // translucent Push/Draw half-button tint and semicircular outline.
+    const pair=bm[physicalButton]||["?","?"];
+    drawButton(ctx,p.x,p.y,abcPitchToDisplayNoteName(pair[0],tune),abcPitchToDisplayNoteName(pair[1],tune));
+    const r=51,isPush=item.direction==="push",color=isPush?PUSH_COLOR:DRAW_COLOR;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(p.x,p.y,r-2,0,Math.PI*2); ctx.clip();
+    ctx.fillStyle=color; ctx.globalAlpha=.16;
+    ctx.fillRect(p.x-r,isPush?p.y-r:p.y,r*2,r);
+    ctx.restore();
+    ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=6;
+    ctx.beginPath();
+    if(isPush)ctx.arc(p.x,p.y,r-1,Math.PI,Math.PI*2);
+    else ctx.arc(p.x,p.y,r-1,0,Math.PI);
+    ctx.stroke(); ctx.restore();
+    drawBellowsDirectionArrow(ctx,item.direction);
+  }
+  drawStaffNoteBelowBoard(ctx,item,tune);
+
+  // Optional user-selected difficulty label, aligned with the lower image margin.
+  const level = $("level").value;
+  if (level !== "none" && LEVEL_VALUES.has(level)) {
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#555";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.font = "400 18px Arial, Helvetica, sans-serif";
+    ctx.fillText(`Level: ${level}`, 28, 635);
+    ctx.restore();
+  }
+
+  // Match the Fingering Player visual-design watermark. It may be suppressed
+  // by opening the tool with nowatermark=1 in the URL.
+  if(!SUPPRESS_WATERMARK){
+    ctx.save();
+    ctx.globalAlpha=0.78;
+    ctx.fillStyle="#888";
+    ctx.textAlign="right";
+    ctx.textBaseline="bottom";
+    ctx.font="italic 400 15px Arial, Helvetica, sans-serif";
+    ctx.fillText("Visual design by Ephraim Schafli",1262,658);
+    ctx.restore();
+  }
+  return c;
+}
+function canvasBlob(canvas) {
+  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("JPEG encoding failed.")),"image/jpeg",0.94));
+}
+async function askZipName(suggested) {
+  if (typeof DayPilot==="undefined" || !DayPilot.Modal) return suggested;
+  const modal = await DayPilot.Modal.prompt("Save image ZIP file as:", suggested, {
+    theme:"modal_filename", top:80, scrollWithPage:false
+  });
+  if (!modal || modal.canceled) return null;
+  let name=String(modal.result||"").trim();
+  if (!name) name=suggested;
+  if (!/\.zip$/i.test(name)) name += ".zip";
+  return name;
+}
+
+
+function musicStartIndex(abc) {
+  const lines=abc.replace(/\r\n?/g,"\n").split("\n");
+  let off=0, sawK=false;
+  for(const line of lines){
+    if(sawK && !/^\s*(?:%|[A-Za-z]:)/.test(line) && line.trim()) return off;
+    if(/^\s*K\s*:/.test(line)) sawK=true;
+    off += line.length+1;
+  }
+  return 0;
+}
+
+// Scan structural barlines without mistaking quoted chords, comments, inline
+// fields, or decorations for music. Source offsets match the solver's indices.
+function repeatControlTokens(abc) {
+  const tokens=[];let quoted=false,decorated=false,comment=false;
+  const start=musicStartIndex(abc);
+  for(let i=start;i<abc.length;i++){
+    const ch=abc[i];
+    if(comment){if(ch==='\n'||ch==='\r')comment=false;continue}
+    if(!quoted && ch==='%'){comment=true;continue}
+    if(ch==='"'){quoted=!quoted;continue}
+    if(quoted)continue;
+    if(ch==='!'){decorated=!decorated;continue}
+    if(decorated)continue;
+    // Inline ABC fields (such as [K:G]) are not ending markers.
+    if(ch==='[' && /^\[[A-Za-z]:/.test(abc.slice(i))){
+      const close=abc.indexOf(']',i+1);if(close>=0){i=close;continue}
+    }
+    const rest=abc.slice(i);
+    let m;
+    if((m=rest.match(/^:\|(?:\s*\[?([12]))?/))){
+      tokens.push({type:'end',pos:i});
+      if(m[1])tokens.push({type:m[1]==='1'?'first':'second',pos:i+2});
+      i+=m[0].length-1;continue;
+    }
+    if(rest.startsWith('|:')){tokens.push({type:'start',pos:i});i++;continue}
+    if(rest.startsWith('::')){tokens.push({type:'end',pos:i},{type:'start',pos:i+1});i++;continue}
+    if((m=rest.match(/^(?:\[|\|)([12])(?=\s|[A-Ga-g_^=zZxX]|$)/))){
+      tokens.push({type:m[1]==='1'?'first':'second',pos:i});i+=m[0].length-1;continue;
+    }
+    if(rest.startsWith('||')||rest.startsWith('[|')||rest.startsWith('|]')){
+      tokens.push({type:'double',pos:i,endPos:i+2});i++;continue;
+    }
+  }
+  return tokens;
+}
+
+// Label written notes by structural part, keeping alternate endings in the
+// preceding part. A repeated A section followed by B starts B at its next note.
+function identifyWrittenParts(abc, solution) {
+  const tokens=repeatControlTokens(abc), boundaries=[];
+  let inEnding=false, afterFirst=false, pendingRepeatEnd=false;
+  for(let i=0;i<tokens.length;i++){
+    const t=tokens[i],next=tokens[i+1];
+    if(t.type==='first'){inEnding=true;afterFirst=true;continue}
+    if(t.type==='second'){inEnding=true;afterFirst=false;continue}
+    if(t.type==='end'){
+      // A first-ending :| is a playback jump, not a part boundary.
+      if(afterFirst){pendingRepeatEnd=true;continue}
+      boundaries.push(t.pos+2);inEnding=false;afterFirst=false;pendingRepeatEnd=false;
+      continue;
+    }
+    if(t.type==='double'){
+      if(afterFirst)continue;
+      boundaries.push(t.endPos);inEnding=false;afterFirst=false;pendingRepeatEnd=false;
+      continue;
+    }
+    if(t.type==='start'){
+      // A new explicit repeat following a second ending begins a new part.
+      if(inEnding || pendingRepeatEnd)boundaries.push(t.pos);
+      inEnding=false;afterFirst=false;pendingRepeatEnd=false;
+    }
+  }
+  const positions=[...new Set(boundaries)].sort((x,y)=>x-y);
+  let part=0;
+  for(const item of solution){
+    while(part<positions.length && item.abcIndex>=positions[part])part++;
+    item.writtenPart=part;
+  }
+  // Empty structural sections do not consume a part letter.
+  const actual=[...new Set(solution.map(x=>x.writtenPart))];
+  const remap=new Map(actual.map((p,i)=>[p,i]));
+  for(const item of solution)item.writtenPart=remap.get(item.writtenPart);
+  return solution;
+}
+function partLetter(index){
+  let s="";do{s=String.fromCharCode(65+index%26)+s;index=Math.floor(index/26)-1}while(index>=0);
+  return s;
+}
+function labelPartOccurrences(solution){
+  // Each pass has its own note sequence. Excluded alternate endings do not
+  // contribute to the numerator or denominator for that pass.
+  const groups=new Map();
+  const occurrence=new Map();
+  let previousPart=null, previousPass=null, currentGroup=null;
+  for(const item of solution){
+    const part=item.writtenPart;
+    const pass=item.repeatPass || 1;
+    if(part!==previousPart || pass!==previousPass){
+      const key=String(part);
+      const count=(occurrence.get(key)||0)+1;
+      occurrence.set(key,count);
+      currentGroup={part,pass:count,items:[]};
+      groups.set(groups.size,currentGroup);
+      previousPart=part;
+      previousPass=pass;
+    }
+    currentGroup.items.push(item);
+  }
+  const passesByPart=new Map();
+  for(const group of groups.values()){
+    passesByPart.set(group.part, Math.max(passesByPart.get(group.part)||0,group.pass));
+  }
+  for(const group of groups.values()){
+    const total=group.items.length;
+    group.items.forEach((item,i)=>{
+      item.partLocation={name:partLetter(group.part),pass:group.pass,partPasses:passesByPart.get(group.part),index:i+1,total};
+    });
+  }
+  return solution;
+}
+
+function expandSolutionForRepeats(abc, solution) {
+  if(!solution || !solution.length)return solution||[];
+  const controls=repeatControlTokens(abc);
+  const events=solution.map(item=>({type:'note',pos:item.abcIndex,item})).concat(controls);
+  const rank={start:0,first:1,second:1,end:2,double:2,note:3};
+  events.sort((a,b)=>a.pos-b.pos||rank[a.type]-rank[b.type]);
+  const firstToSecond=new Map(),secondToAfter=new Map();
+  for(let i=0;i<events.length;i++){
+    if(events[i].type!=='first')continue;
+    let j=i+1;
+    while(j<events.length && events[j].type!=='second')j++;
+    if(j<events.length){firstToSecond.set(i,j);secondToAfter.set(j,i)}
+  }
+  const output=[],visits=new Map();
+  let pc=0,start=0,pass=1,first=null,steps=0;
+  while(pc<events.length && steps++<events.length*12+100){
+    const e=events[pc];
+    if(e.type==='note'){
+      output.push({...e.item,repeatPass:pass});pc++;continue;
+    }
+    if(e.type==='start'){
+      // An explicit |: begins a fresh section, even when the previous
+      // section finished on its second ending without a closing :|.
+      // Only preserve pass 2 when jumping back to this very same |:.
+      if(pass===2 && start===pc+1){pc++;continue}
+      pass=1;
+      start=pc+1;
+      first=null;
+      pc++;continue;
+    }
+    if(e.type==='first'){
+      if(pass===2){
+        const second=firstToSecond.get(pc);
+        if(second!=null){pc=second+1;continue}
+      }
+      first=pc;pc++;continue;
+    }
+    if(e.type==='second'){
+      if(pass===1 && first!=null){
+        // First/second endings without an explicit :|.
+        pass=2;pc=start;continue;
+      }
+      // After the second ending, the following repeat is a new section.
+      // Its |: will initialize its own first pass.
+      first=null;pc++;continue;
+    }
+    if(e.type==='end'){
+      const count=visits.get(pc)||0;
+      if(count===0){
+        visits.set(pc,1);
+        pass=2;pc=start;continue;
+      }
+      visits.set(pc,2);
+      pass=1;first=null;start=pc+1;pc++;continue;
+    }
+    pc++;
+  }
+  return output.length?output:solution.slice();
+}
+
+$("generateBtn").addEventListener("click", async()=>{
+  if (!loadedABC || !validTunes(loadedABC).length) return;
+  if (typeof JSZip==="undefined") { setStatus("JSZip is not loaded."); return; }
+  const system=$("system").value, style=$("style").value;
+  const exportTunes=validTunes(loadedABC);
+  const titleCounts=new Map();
+  for (let ti=0;ti<exportTunes.length;ti++) {
+    const base=sanitize(firstTitle(exportTunes[ti],ti+1));
+    titleCounts.set(base,(titleCounts.get(base)||0)+1);
+  }
+  const titleOccurrences=new Map();
+  const zip=new JSZip();
+  $("generateBtn").disabled=true; $("openFile").disabled=true;
+  try {
+    let totalImages=0, skipped=[];
+    for (let ti=0; ti<exportTunes.length; ti++) {
+      const tune=exportTunes[ti], title=firstTitle(tune,ti+1);
+      setStatus(`Solving ${ti+1} of ${exportTunes.length}: ${title}`);
+      let solution;
+      try {
+        // angloFingeringsGenerator contains the solver implementation and
+        // publishes solveAngloTune when invoked. Set the requested options
+        // before entering it so the first tune works as well as later tunes.
+        gInjectTab_ConcertinaStyle = system === "wheatstone" ? 1 : 0;
+        gInjectTab_ConcertinaFingering = angloFingeringMode(style);
+        const tuneForSolver = stripChordSymbols(tune);
+        solution = angloFingeringsGenerator(tuneForSolver);
+        applyInjectedTabOverrides(tune, solution);
+        identifyWrittenParts(tune, solution);
+        solution = expandSolutionForRepeats(tune, solution);
+        labelPartOccurrences(solution);
+      }
+      catch(err) { skipped.push(`${title}: ${err.message||err}`); continue; }
+      const base=sanitize(title);
+      const occurrence=(titleOccurrences.get(base)||0)+1;
+      titleOccurrences.set(base,occurrence);
+      const filenameBase=titleCounts.get(base)>1 ? `${String(occurrence).padStart(3,"0")}_${base}` : base;
+      for (let i=0;i<solution.length;i++) {
+        const item=solution[i];
+        setStatus(`Generating ${title}: image ${i+1} of ${solution.length}`);
+        const canvas=makeCanvas(title,solution,item,system,style,i+1,tune);
+        const blob=await canvasBlob(canvas);
+        const loc=item.partLocation;
+        const filename=`${filenameBase}_${loc.name}_${String(loc.pass).padStart(2,"0")}_${String(loc.index).padStart(3,"0")}.jpg`;
+        zip.file(filename,blob);
+        totalImages++;
+        if ((i&7)===7) await new Promise(r=>setTimeout(r,0));
+      }
+    }
+    if (!totalImages) throw new Error(skipped.length ? "No images generated. "+skipped.join(" | ") : "No notes found.");
+    const zipFirst = exportTunes.length > 1 ? "Multiple" : sanitize(firstTitle(exportTunes[0], 1)).replace(/\s+/g, "_");
+    const zipSystem = system === "jeffries" ? "Jeffries" : "Wheatstone";
+    const zipStyle = style === "cross-cpush" ? "Cross-Row-C5-C-Row-Push" : (style === "cross" ? "Cross-Row" : "On-Row");
+    const suggested = `${zipFirst}_${zipSystem}_${zipStyle}.zip`;
+    const zipName=await askZipName(suggested);
+    if (!zipName) { setStatus("Save canceled."); return; }
+    setStatus("Building ZIP file…");
+    const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6}});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=zipName;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    setStatus(`Saved ${totalImages} JPEG image${totalImages===1?"":"s"} in ${zipName}.`+
+      (skipped.length?`\nSkipped: ${skipped.join(" | ")}`:""));
+  } catch(err) {
+    setStatus("Generation failed: "+(err.message||err));
+  } finally {
+    $("generateBtn").disabled=!validTunes(loadedABC).length; $("openFile").disabled=false;
+  }
+});
+
+
+
+const CIRCLED_BUTTON_NUMBERS={"①":1,"②":2,"③":3,"④":4,"⑤":5,"⑥":6,"⑦":7,"⑧":8,"⑨":9,"⑩":10};
+function parseInjectedConcertinaTab(text){
+  if(!text)return null;
+  let t=String(text).trim().replace(/^[_^]/,"").trim();
+  const direction=t.includes("↓")?"push":t.includes("↑")?"draw":null;
+  if(!direction)return null;
+  let hand=null,num=null;
+  for(const glyph of Object.keys(CIRCLED_BUTTON_NUMBERS))if(t.includes(glyph)){hand="R";num=CIRCLED_BUTTON_NUMBERS[glyph];break}
+  if(num==null){const m=t.match(/(?:^|\s)(10|[1-9])(?=\s*[*;↓↑]|\s*$)/);if(m){hand="L";num=parseInt(m[1],10)}}
+  if(num==null)return null;
+  const topRow=/\*/.test(t);if(topRow&&num>5)return null;
+  return {button:hand+String(num)+(topRow?"a":""),direction};
+}
+function injectedTabBeforeNote(abc,noteIndex){
+  const before=abc.slice(0,noteIndex),m=before.match(/"([^"\r\n]*)"[ \t]*$/);
+  return m?parseInjectedConcertinaTab(m[1]):null;
+}
+function applyInjectedTabOverrides(abc,automaticSolution){
+  for(const item of automaticSolution){const o=injectedTabBeforeNote(abc,item.abcIndex);if(o){item.button=o.button;item.direction=o.direction;item.injectedTabOverride=true}}
+  return automaticSolution;
+}
+$("openFile").addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  loadedABC = await f.text();
+  loadedFileName = f.name;
+  const loadedTunes = validTunes(loadedABC);
+  $("generateBtn").disabled = !loadedTunes.length;
+  $("fileInfo").textContent = `${f.name} — ${loadedTunes.length} tune${loadedTunes.length===1?"":"s"}`;
+  setStatus(loadedTunes.length ? `Loaded ${f.name}. Ready to generate fingering images.` : `No valid ABC tunes found in ${f.name}. A tune needs a K: key field and music notes.`);
+});
+</script>
+</body>
+</html>
