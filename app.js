@@ -31,7 +31,7 @@
  **/
 
 // Version number for the settings dialog
-var gVersionNumber = "3403_121626_1100";
+var gVersionNumber = "3406_121626_1200";
 
 var gMIDIInitStillWaiting = false;
 
@@ -61471,8 +61471,8 @@ function showWhatsNewScreen() {
   modal_msg += 'background:#fff; border:1px solid #e7e7e7; box-shadow:0 2px 10px rgba(0,0,0,0.06); font-size:12pt;">';
 
   // Website Builder styles
-  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;">Added all five virtual concertinas to <strong>Open Tune in Another Tool</strong></p>';
-  modal_msg += '<p style="font-size:12pt;">Added the <strong>Anglo Concertina</strong>, <strong>English Concertina</strong>, <strong>Hayden Concertina</strong>, <strong>Crane Concertina</strong>, and the <strong>MacCann Concertina</strong> as external tool destinations for both single tune transfer from the <strong>Player</strong> or <strong>Tune Trainer</strong> or entire tunebook transfer from <strong>Open Tunes in Another Tool</strong>.</p>';
+  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;">Added all five virtual concertinas and concertina harmony arranger to <strong>Open Tune in Another Tool</strong></p>';
+  modal_msg += '<p style="font-size:12pt;">Added the <strong>Anglo Concertina</strong>, <strong>English Concertina</strong>, <strong>Hayden Concertina</strong>, <strong>Crane Concertina</strong>, <strong>MacCann Concertina</strong>, and <strong>ABC Concertina Harmony Arrranger</strong> as external tool destinations for both single tune transfer from the <strong>Player</strong> or <strong>Tune Trainer</strong> or entire tunebook transfer from <strong>Open Tunes in Another Tool</strong>.</p>';
 
   modal_msg += '</div>';
 
@@ -72730,8 +72730,8 @@ function OpenAllTunesInAnotherTool() {
   openInExternalTool(theABC, false);
 }
 
-// Virtual instruments use the Tunebook protocol, separate from the fingering players.
-function OpenVirtualConcertina(dest, name, abc, single) {
+// Virtual instruments and the Harmony Arranger use the Tunebook protocol.
+function OpenVirtualConcertina(dest, name, abc, single, arranger = false) {
   const origin = new URL(dest).origin;
   function warn(text) {
     DayPilot.Modal.alert('<p style="text-align:center;font:16px/1.5 Helvetica,Arial,sans-serif;">' +
@@ -72739,19 +72739,39 @@ function OpenVirtualConcertina(dest, name, abc, single) {
         theme:'modal_flat', top:150, width:Math.min(580, window.innerWidth-20), scrollWithPage:false
       });
   }
-  if (navigator.onLine === false) return warn('Connect to the internet to open this instrument.');
+  if (navigator.onLine === false) return warn(arranger ? 'Connect to the internet to open the arranger.' : 'Connect to the internet to open this instrument.');
   if (!single && location.origin !== origin)
-    return warn('To send all tunes, use the online version at https://michaeleskin.com or save the ABC file and import it into the instrument.');
-  if (!abc || abc.length > 8388608) return warn(abc ? 'The ABC exceeds the 8 MiB limit.' : 'No ABC tunes to send.');
+    return warn('To send all tunes, use the online version at https://michaeleskin.com or save the ABC file and import it into ' + (arranger ? 'the arranger.' : 'the instrument.'));
+  const maxBytes = arranger ? 32*1024*1024 : 8388608;
+  const limitMessage = arranger ? 'The ABC exceeds the 32 MiB arranger limit.' : 'The ABC exceeds the 8 MiB limit.';
+  if (!abc || abc.length > maxBytes) return warn(abc ? limitMessage : 'No ABC tunes to send.');
   const bytes = new TextEncoder().encode(abc);
-  if (bytes.length > 8388608) return warn('The ABC exceeds the 8 MiB limit.');
-  const starts = /^[ \t]*X[ \t]*:/gm;
-  const first = starts.exec(abc);
-  if (!first) return warn('No ABC tunes to send.');
-  if (first.index > 131072) return warn('The ABC file header is too large.');
-  let count = 1;
-  while (starts.exec(abc)) {
-    if (++count > 5000) return warn('Please split the tunebook into files of 5,000 tunes or fewer.');
+  if (bytes.length > maxBytes) return warn(limitMessage);
+  let count = 0;
+  if (arranger) {
+    // Count actual tune headers just as the arranger does, ignoring literal ABC blocks.
+    // Unlike the virtual instruments, the arranger supports 50,000 tunes and
+    // has no separate 128 KiB file-header cap.
+    let block = null;
+    for (const m of abc.matchAll(/[^\r\n]*(?:\r\n|\n|\r|$)/g)) {
+      if (!m[0]) continue;
+      const line = m[0].trim();
+      const start = /^%%begin(\w+)/i.exec(line), end = /^%%end(\w+)/i.exec(line);
+      if (start) { block = start[1].toLowerCase(); continue; }
+      if (end && block === end[1].toLowerCase()) { block = null; continue; }
+      if (!block && /^(?:\uFEFF)?[ \t]*X[ \t]*:/.test(m[0]) && ++count > 50000)
+        return warn('Please split the tunebook into files of 50,000 tunes or fewer.');
+    }
+    if (!count) return warn('No ABC tunes to send.');
+  } else {
+    const starts = /^[ \t]*X[ \t]*:/gm;
+    const first = starts.exec(abc);
+    if (!first) return warn('No ABC tunes to send.');
+    if (first.index > 131072) return warn('The ABC file header is too large.');
+    count = 1;
+    while (starts.exec(abc)) {
+      if (++count > 5000) return warn('Please split the tunebook into files of 5,000 tunes or fewer.');
+    }
   }
   const blocked = 'Please allow popups for this site and try again.';
   if (single) {
@@ -72759,8 +72779,9 @@ function OpenVirtualConcertina(dest, name, abc, single) {
     try {
       link = dest + '?def=' + def_bytesToBase64URL(pako.deflate(bytes, {level:6}));
     } catch (error) { return warn('Unable to compress the selected tune.'); }
-    if (link.length >= 8100) return warn('The share link is too long. Save the tune as an ABC file and import it into the instrument.');
-    if (!window.open(link, '_blank')) warn(blocked);
+    if (link.length >= 8100) return warn('The share link is too long. Save the tune as an ABC file and import it into ' + (arranger ? 'the arranger.' : 'the instrument.'));
+    try { if (!window.open(link, '_blank')) warn(blocked); }
+    catch (error) { warn(blocked); }
     return;
   }
 
@@ -72777,7 +72798,7 @@ function OpenVirtualConcertina(dest, name, abc, single) {
   }
   function send() {
     if (done) return;
-    if (tab.closed) return finish('The instrument window closed before the transfer was confirmed.');
+    if (tab.closed) return finish('The ' + (arranger ? 'arranger' : 'instrument') + ' window closed before the transfer was confirmed.');
     try { tab.postMessage(payload, origin); }
     catch (error) { finish('Unable to send the tunebook. Please check your browser settings.'); }
   }
@@ -72785,7 +72806,11 @@ function OpenVirtualConcertina(dest, name, abc, single) {
     if (!tab || event.source !== tab || event.origin !== origin) return;
     const data = event.data || {};
     if (data.type === 'abcTunebookReady') send();
-    if (data.type === 'abcTunebookABCLoaded' && data.messageId === messageId) finish();
+    if (data.type === 'abcTunebookABCLoaded' && data.messageId === messageId) {
+      if (arranger && data.tuneCount !== count)
+        return finish('The arranger did not confirm the expected tune count. Check the imported tunebook.');
+      finish();
+    }
   }
   window.addEventListener('message', receive);
   try { tab = window.open(dest + '?cb=' + Date.now(), '_blank'); }
@@ -72793,15 +72818,21 @@ function OpenVirtualConcertina(dest, name, abc, single) {
   if (!tab) return finish(blocked);
   [800,1700,3000,4700].forEach(ms => timers.push(setTimeout(send, ms)));
   timers.push(setInterval(() => {
-    if (tab.closed) finish('The instrument window closed before the transfer was confirmed.');
+    if (tab.closed) finish('The ' + (arranger ? 'arranger' : 'instrument') + ' window closed before the transfer was confirmed.');
   }, 1000));
-  timers.push(setTimeout(() => finish('The transfer was not confirmed. If the tunes are missing, save the ABC file and import it into the instrument.'), 15000));
+  timers.push(setTimeout(() => finish('The transfer was not confirmed. If the tunes are missing, save the ABC file and import it into ' + (arranger ? 'the arranger.' : 'the instrument.')), 15000));
 }
 
 function launchVirtualConcertina(path, name, abc, single) {
   if (!single && !gAllowWebExport) return;
   sendGoogleAnalytics("action", "OpenIn" + name.replace(/ /g, ""));
   OpenVirtualConcertina('https://michaeleskin.com/tools/concertina/' + path, name, single ? AggregateABCFileHeaderForShare(abc) : abc, single);
+}
+
+function OpenInABCConcertinaHarmonyArranger(abc, single) {
+  if (!single && !gAllowWebExport) return;
+  sendGoogleAnalytics("action", "OpenInABCConcertinaHarmonyArranger");
+  OpenVirtualConcertina('https://michaeleskin.com/tools/concertina/abc-concertina-harmony-arranger.html', 'ABC Concertina Harmony Arranger', single ? AggregateABCFileHeaderForShare(abc) : abc, single, true);
 }
 
 function openInExternalTool(theABC, isFromPlayer){
@@ -72864,6 +72895,7 @@ function openInExternalTool(theABC, isFromPlayer){
         toolCard('external_virtual_hayden', 'img/tool-hayden-concertina-1.jpg', 'Open the ABC in the virtual Hayden Duet Concertina', 'Hayden Duet Concertina', 'Hayden Duet Concertina') +
         toolCard('external_virtual_crane', 'img/tool-crane-concertina-1.jpg', 'Open the ABC in the virtual Crane Duet Concertina', 'Crane Duet Concertina', 'Crane Duet Concertina') +
         toolCard('external_virtual_maccann', 'img/tool-maccann-concertina-1.jpg', 'Open the ABC in the virtual MacCann Duet Concertina', 'MacCann Duet Concertina', 'MacCann Duet Concertina') +
+        toolCard('external_concertina_harmony_arranger', 'img/tool-abc-concertina-harmony-arranger-1.jpg', 'Open the ABC in the ABC Concertina Harmony Arranger', 'ABC Concertina Harmony Arranger', 'ABC Concertina Harmony Arranger') +
       '</div>' +
       '<div id="external_tools_panel_other" style="display:none;grid-template-columns:310px 310px;grid-template-rows:196px 196px 196px;column-gap:32px;row-gap:8px;justify-content:center;">' +
         toolCard('external_abc_encoder', 'img/abcencoderlogo.jpg', 'Export the tunes to Anton Zille\'s ABC Encoder for auto-formatting headers and sorting sets of tunes or ABC collections', 'N.S.S.S. ABC Encoder', 'N.S.S.S. ABC Encoder') +
@@ -72982,6 +73014,8 @@ function openInExternalTool(theABC, isFromPlayer){
   if (elem) elem.onclick = function(){ launchVirtualConcertina('crane-concertina.html', 'Crane Duet Concertina', theABC, isFromPlayer); };
   elem = document.getElementById("external_virtual_maccann");
   if (elem) elem.onclick = function(){ launchVirtualConcertina('maccann-concertina.html', 'MacCann Duet Concertina', theABC, isFromPlayer); };
+  elem = document.getElementById("external_concertina_harmony_arranger");
+  if (elem) elem.onclick = function(){ OpenInABCConcertinaHarmonyArranger(theABC, isFromPlayer); };
 
   // Source tool handlers are installed before favorites relay clicks to them.
   selectExternalToolsTab(gExternalToolsLastTab);
