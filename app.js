@@ -31,7 +31,7 @@
  **/
 
 // Version number for the settings dialog
-var gVersionNumber = "3401_121426_1900";
+var gVersionNumber = "3402_121526_2345";
 
 var gMIDIInitStillWaiting = false;
 
@@ -61470,10 +61470,10 @@ function showWhatsNewScreen() {
   modal_msg += '<div style="margin:10px 0 6px 0; padding:6px 12px; border-radius:12px;';
   modal_msg += 'background:#fff; border:1px solid #e7e7e7; box-shadow:0 2px 10px rgba(0,0,0,0.06); font-size:12pt;">';
 
-  // ABC Tunebook Viewer website export integration
-  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>ABC Tunebook Viewer Website Export</strong></p>';
-  modal_msg += '<p style="font-size:12pt;">The <strong>Export Website</strong> dialog now includes an <strong>Open ABC Tunebook Viewer</strong> button that sends all the tunes in the ABC editor to the Viewer in a new browser tab.</p>';
-  modal_msg += '<p style="font-size:12pt;">Use the Viewer&apos;s website export feature to create a standalone tunebook website.</p>';
+  // Website Builder styles
+  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>New website style in the abcjs-eskin Website Builder</strong></p>';
+  modal_msg += '<p style="font-size:12pt;">Click <strong>Export Website</strong>, then <strong>Open abcjs-eskin Website Builder</strong>.</p>';
+  modal_msg += '<p style="font-size:12pt;">Under <strong>Website Style</strong>, choose <strong>ABC Tunebook Viewer</strong> for a searchable tune list with notation and playback for one tune at a time.</p>';
 
   modal_msg += '</div>';
 
