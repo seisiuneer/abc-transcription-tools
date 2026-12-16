@@ -7,7 +7,13 @@
 //
 //
 //
-// Updated 15 December 2026 2345
+//
+//
+//
+// Updated 16 December 2026
+//
+//
+//
 //
 //
 //
@@ -15,8 +21,7 @@
 //
 //
 
-
-const cacheName = 'abctoolscache-3402';
+const cacheName = 'abctoolscache-3403';
 
 const contentToCache = [
     'abctools.html',
@@ -116,6 +121,11 @@ const contentToCache = [
     'img/tool-bagpipes-1.jpg',
     'img/tool-tunebook-viewer-1.jpg',
     'img/tool-strumcordion-1.jpg',
+    'img/tool-anglo-concertina-1.jpg',
+    'img/tool-english-concertina-1.jpg',
+    'img/tool-hayden-concertina-1.jpg',
+    'img/tool-crane-concertina-1.jpg',
+    'img/tool-maccann-concertina-1.jpg',
     'img/abc-android-icon-144x144.png',
     'img/abc-android-icon-192x192.png',
     'img/abc-android-icon-36x36.png',

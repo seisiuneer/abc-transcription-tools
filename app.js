@@ -31,7 +31,7 @@
  **/
 
 // Version number for the settings dialog
-var gVersionNumber = "3402_121526_2345";
+var gVersionNumber = "3403_121626_1100";
 
 var gMIDIInitStillWaiting = false;
 
@@ -31762,13 +31762,13 @@ async function processShareLink() {
       // Show update message?
       if (gLocalStorageAvailable){
 
-        var updatePresented = localStorage.sawUpdate_10Dec2026;
+        var updatePresented = localStorage.sawUpdate_16Dec2026;
 
         if (updatePresented != "true") {
 
           showWhatsNewScreen();
 
-          localStorage.sawUpdate_10Dec2026 = true;
+          localStorage.sawUpdate_16Dec2026 = true;
 
         }
 
@@ -61463,7 +61463,17 @@ function showWhatsNewScreen() {
   modal_msg += 'background:linear-gradient(135deg, #0b1f3a 0%, #145ca8 52%, #2f9df5 100%);';
   modal_msg += 'box-shadow:0 6px 16px rgba(0,0,0,0.14); color:#fff;">';
   modal_msg += '<div style="font-size:20pt; line-height:24pt; font-weight:bold;">What&apos;s New</div>';
-  modal_msg += '<div style="font-size:12pt; opacity:0.92; margin-top:3px;">Version ' + gVersionNumber + ' released 15 December 2026</div>';
+  modal_msg += '<div style="font-size:12pt; opacity:0.92; margin-top:3px;">Version ' + gVersionNumber + ' released 16 December 2026</div>';
+  modal_msg += '</div>';
+
+  // Feature card
+  modal_msg += '<div style="margin:10px 0 6px 0; padding:6px 12px; border-radius:12px;';
+  modal_msg += 'background:#fff; border:1px solid #e7e7e7; box-shadow:0 2px 10px rgba(0,0,0,0.06); font-size:12pt;">';
+
+  // Website Builder styles
+  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;">Added all five virtual concertinas to <strong>Open Tune in Another Tool</strong></p>';
+  modal_msg += '<p style="font-size:12pt;">Added the <strong>Anglo Concertina</strong>, <strong>English Concertina</strong>, <strong>Hayden Concertina</strong>, <strong>Crane Concertina</strong>, and the <strong>MacCann Concertina</strong> as external tool destinations for both single tune transfer from the <strong>Player</strong> or <strong>Tune Trainer</strong> or entire tunebook transfer from <strong>Open Tunes in Another Tool</strong>.</p>';
+
   modal_msg += '</div>';
 
   // Feature card
@@ -61474,16 +61484,6 @@ function showWhatsNewScreen() {
   modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>New website style in the abcjs-eskin Website Builder</strong></p>';
   modal_msg += '<p style="font-size:12pt;">Click <strong>Export Website</strong>, then <strong>Open abcjs-eskin Website Builder</strong>.</p>';
   modal_msg += '<p style="font-size:12pt;">Under <strong>Website Style</strong>, choose <strong>ABC Tunebook Viewer</strong> for a searchable tune list with notation and playback for one tune at a time.</p>';
-
-  modal_msg += '</div>';
-
-  // Feature card
-  modal_msg += '<div style="margin:10px 0 6px 0; padding:6px 12px; border-radius:12px;';
-  modal_msg += 'background:#fff; border:1px solid #e7e7e7; box-shadow:0 2px 10px rgba(0,0,0,0.06); font-size:12pt;">';
-
-  // Strumcordion integration
-  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>Strumcordion</strong> now available on the <strong>Open Tune in Another Tool</strong> dialog</p>';
-  modal_msg += '<p style="font-size:12pt;">The <strong>Strumcordion</strong>, a virtual guitar and chromatic button accordion with ABC tune playback and guitar accompaniment, is now available on the <strong>Michael&apos;s Tools</strong> tab of the <strong>Open Tune in Another Tool</strong> dialog. Send the current tune from the Player or Tune Trainer, or transfer the complete tunebook from Sharing Controls. You can also add it to your <strong>My Tools</strong> tab.</p>';
 
   modal_msg += '</div>';
 
@@ -68305,13 +68305,13 @@ async function DoStartup() {
   // Show update message?
   if (gLocalStorageAvailable && (!isFromShare)){
 
-    var updatePresented = localStorage.sawUpdate_10Dec2026;
+    var updatePresented = localStorage.sawUpdate_16Dec2026;
 
     if (updatePresented != "true") {
 
       showWhatsNewScreen();
 
-      localStorage.sawUpdate_10Dec2026 = true;
+      localStorage.sawUpdate_16Dec2026 = true;
 
     }
 
@@ -72730,6 +72730,80 @@ function OpenAllTunesInAnotherTool() {
   openInExternalTool(theABC, false);
 }
 
+// Virtual instruments use the Tunebook protocol, separate from the fingering players.
+function OpenVirtualConcertina(dest, name, abc, single) {
+  const origin = new URL(dest).origin;
+  function warn(text) {
+    DayPilot.Modal.alert('<p style="text-align:center;font:16px/1.5 Helvetica,Arial,sans-serif;">' +
+      name + '<br><br>' + text + '</p>', {
+        theme:'modal_flat', top:150, width:Math.min(580, window.innerWidth-20), scrollWithPage:false
+      });
+  }
+  if (navigator.onLine === false) return warn('Connect to the internet to open this instrument.');
+  if (!single && location.origin !== origin)
+    return warn('To send all tunes, use the online version at https://michaeleskin.com or save the ABC file and import it into the instrument.');
+  if (!abc || abc.length > 8388608) return warn(abc ? 'The ABC exceeds the 8 MiB limit.' : 'No ABC tunes to send.');
+  const bytes = new TextEncoder().encode(abc);
+  if (bytes.length > 8388608) return warn('The ABC exceeds the 8 MiB limit.');
+  const starts = /^[ \t]*X[ \t]*:/gm;
+  const first = starts.exec(abc);
+  if (!first) return warn('No ABC tunes to send.');
+  if (first.index > 131072) return warn('The ABC file header is too large.');
+  let count = 1;
+  while (starts.exec(abc)) {
+    if (++count > 5000) return warn('Please split the tunebook into files of 5,000 tunes or fewer.');
+  }
+  const blocked = 'Please allow popups for this site and try again.';
+  if (single) {
+    let link;
+    try {
+      link = dest + '?def=' + def_bytesToBase64URL(pako.deflate(bytes, {level:6}));
+    } catch (error) { return warn('Unable to compress the selected tune.'); }
+    if (link.length >= 8100) return warn('The share link is too long. Save the tune as an ABC file and import it into the instrument.');
+    if (!window.open(link, '_blank')) warn(blocked);
+    return;
+  }
+
+  const messageId = 'concertina-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+  const payload = {type:'abcTunebookLoadABC', messageId, abc};
+  let tab, done = false;
+  const timers = [];
+  function finish(error) {
+    if (done) return;
+    done = true;
+    window.removeEventListener('message', receive);
+    timers.forEach(id => { clearTimeout(id); clearInterval(id); });
+    if (error) warn(error);
+  }
+  function send() {
+    if (done) return;
+    if (tab.closed) return finish('The instrument window closed before the transfer was confirmed.');
+    try { tab.postMessage(payload, origin); }
+    catch (error) { finish('Unable to send the tunebook. Please check your browser settings.'); }
+  }
+  function receive(event) {
+    if (!tab || event.source !== tab || event.origin !== origin) return;
+    const data = event.data || {};
+    if (data.type === 'abcTunebookReady') send();
+    if (data.type === 'abcTunebookABCLoaded' && data.messageId === messageId) finish();
+  }
+  window.addEventListener('message', receive);
+  try { tab = window.open(dest + '?cb=' + Date.now(), '_blank'); }
+  catch (error) { return finish(blocked); }
+  if (!tab) return finish(blocked);
+  [800,1700,3000,4700].forEach(ms => timers.push(setTimeout(send, ms)));
+  timers.push(setInterval(() => {
+    if (tab.closed) finish('The instrument window closed before the transfer was confirmed.');
+  }, 1000));
+  timers.push(setTimeout(() => finish('The transfer was not confirmed. If the tunes are missing, save the ABC file and import it into the instrument.'), 15000));
+}
+
+function launchVirtualConcertina(path, name, abc, single) {
+  if (!single && !gAllowWebExport) return;
+  sendGoogleAnalytics("action", "OpenIn" + name.replace(/ /g, ""));
+  OpenVirtualConcertina('https://michaeleskin.com/tools/concertina/' + path, name, single ? AggregateABCFileHeaderForShare(abc) : abc, single);
+}
+
 function openInExternalTool(theABC, isFromPlayer){
 
   var toolCard = function(id, src, title, alt, label){
@@ -72785,6 +72859,11 @@ function openInExternalTool(theABC, isFromPlayer){
         toolCard('external_comhaltas_player', 'img/tool-abc-comhaltas-player-1.jpg', 'Open the ABC in the ABC Comhaltas Note Names Player', 'ABC Comhaltas Note Names Player', 'ABC Comhaltas Note Names Player') +
         toolCard('external_takadimi_player', 'img/tool-abc-takadimi-player-1.jpg', 'Open the ABC in the ABC Takadimi Player', 'ABC Takadimi Player', 'ABC Takadimi Player') +
         toolCard('external_guitarccordion', 'img/tool-strumcordion-1.jpg', 'Open the ABC in the Strumcordion', 'Strumcordion', 'Strumcordion') +
+        toolCard('external_virtual_anglo', 'img/tool-anglo-concertina-1.jpg', 'Open the ABC in the virtual Anglo Concertina', 'Anglo Concertina', 'Anglo Concertina') +
+        toolCard('external_virtual_english', 'img/tool-english-concertina-1.jpg', 'Open the ABC in the virtual English Concertina', 'English Concertina', 'English Concertina') +
+        toolCard('external_virtual_hayden', 'img/tool-hayden-concertina-1.jpg', 'Open the ABC in the virtual Hayden Duet Concertina', 'Hayden Duet Concertina', 'Hayden Duet Concertina') +
+        toolCard('external_virtual_crane', 'img/tool-crane-concertina-1.jpg', 'Open the ABC in the virtual Crane Duet Concertina', 'Crane Duet Concertina', 'Crane Duet Concertina') +
+        toolCard('external_virtual_maccann', 'img/tool-maccann-concertina-1.jpg', 'Open the ABC in the virtual MacCann Duet Concertina', 'MacCann Duet Concertina', 'MacCann Duet Concertina') +
       '</div>' +
       '<div id="external_tools_panel_other" style="display:none;grid-template-columns:310px 310px;grid-template-rows:196px 196px 196px;column-gap:32px;row-gap:8px;justify-content:center;">' +
         toolCard('external_abc_encoder', 'img/abcencoderlogo.jpg', 'Export the tunes to Anton Zille\'s ABC Encoder for auto-formatting headers and sorting sets of tunes or ABC collections', 'N.S.S.S. ABC Encoder', 'N.S.S.S. ABC Encoder') +
@@ -72892,6 +72971,17 @@ function openInExternalTool(theABC, isFromPlayer){
 
   elem = document.getElementById("external_guitarccordion");
   if (elem) elem.onclick = function(){ OpenInStrumcordion(theABC,isFromPlayer); };
+
+  elem = document.getElementById("external_virtual_anglo");
+  if (elem) elem.onclick = function(){ launchVirtualConcertina('anglo-concertina.html', 'Anglo Concertina', theABC, isFromPlayer); };
+  elem = document.getElementById("external_virtual_english");
+  if (elem) elem.onclick = function(){ launchVirtualConcertina('english-concertina.html', 'English Concertina', theABC, isFromPlayer); };
+  elem = document.getElementById("external_virtual_hayden");
+  if (elem) elem.onclick = function(){ launchVirtualConcertina('hayden-concertina.html', 'Hayden Duet Concertina', theABC, isFromPlayer); };
+  elem = document.getElementById("external_virtual_crane");
+  if (elem) elem.onclick = function(){ launchVirtualConcertina('crane-concertina.html', 'Crane Duet Concertina', theABC, isFromPlayer); };
+  elem = document.getElementById("external_virtual_maccann");
+  if (elem) elem.onclick = function(){ launchVirtualConcertina('maccann-concertina.html', 'MacCann Duet Concertina', theABC, isFromPlayer); };
 
   // Source tool handlers are installed before favorites relay clicks to them.
   selectExternalToolsTab(gExternalToolsLastTab);
