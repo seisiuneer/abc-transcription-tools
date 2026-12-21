@@ -1240,8 +1240,6 @@
     <p>On <b>Michael's Tools</b>, choose Anglo, English, Hayden Duet, Crane Duet, or MacCann Duet Concertina.</p>
     <p>Choose <b>Anglo Concertina</b> for the playable instrument or <b>ABC Anglo Concertina Fingering Player</b> for the fingering diagram.</p>
     <p>For a collection, select a tune and play it to see the buttons highlight as the tune plays.</p>
-    <p>The current tune uses a compressed share link, which must be shorter than 8100 characters.</p>
-    <p>To send a full tunebook directly, use the online Viewer at https://michaeleskin.com (up to 8 MiB and 5,000 tunes).</p>
     <p>To add shortcuts, select <b>My Tools</b>, click <b>Edit My Tools</b>, check your instruments and click <b>Save</b>.</p>
     <p><b>ABC Concertina Harmony Arranger</b></p>
     <p>Choose <b>ABC Concertina Harmony Arranger</b> on Michael's Tools to send the current tune or all tunes from the Share dialog.</p>
@@ -1250,6 +1248,13 @@
     <p>The current tune uses a compressed share link; the online Viewer sends full tunebooks directly, up to 32 MiB and 50,000 tunes.</p>
     <p>You can also save the arranger as a shortcut in <b>My Tools</b>.</p>
     <p><a href="https://michaeleskin.com/tools/concertina/abc-concertina-harmony-arranger.html" target="_blank" rel="noopener noreferrer">ABC Concertina Harmony Arranger</a></p>
+    <p><b>ABC Irish Button Box Bass/Chord Arranger</b></p>
+    <p>Choose <b>ABC Irish Button Box Bass/Chord Arranger</b> on Michael's Tools to send the current tune or all tunes from the Share dialog.</p>
+    <p>The arranger uses ABC tunes with chord symbols to create bass and chord accompaniments for B/C and C#/D Irish button accordions, taking the bellows direction required by the melody into account.</p>
+    <p>The imported tunes are ready to arrange; select your tuning and bass layout, then click <b>Generate Arrangements</b>.</p>
+    <p>The current tune uses a compressed share link; the online Viewer sends full tunebooks directly, up to 32 MiB and 50,000 tunes.</p>
+    <p>You can also save the arranger as a shortcut in <b>My Tools</b>.</p>
+    <p><a href="https://michaeleskin.com/tools/abc-irish-box-bass-chord-arranger.html" target="_blank" rel="noopener noreferrer">ABC Irish Button Box Bass/Chord Arranger</a></p>
     <p style="text-align: center;">For complete instructions and demonstration videos, see:</p>
     <p style="text-align: center;"><a href="https://michaeleskin.com/abctools/userguide.html#external_tools" target="_blank" rel="noopener noreferrer">ABC Transcription Tools User Guide — Open Tunes in Another Tool</a>.</p>
     <hr>
@@ -4436,6 +4441,7 @@ function ViewerExternal_Open(scope){
         toolCard('external_virtual_crane', 'img/tool-crane-concertina-1.jpg', 'Open the ABC in the virtual Crane Duet Concertina', 'Crane Duet Concertina', 'Crane Duet Concertina') +
         toolCard('external_virtual_maccann', 'img/tool-maccann-concertina-1.jpg', 'Open the ABC in the virtual MacCann Duet Concertina', 'MacCann Duet Concertina', 'MacCann Duet Concertina') +
         toolCard('external_concertina_harmony_arranger', 'img/tool-abc-concertina-harmony-arranger-1.jpg', 'Open the ABC in the ABC Concertina Harmony Arranger', 'ABC Concertina Harmony Arranger', 'ABC Concertina Harmony Arranger') +
+        toolCard('external_irish_box_bass_chord_arranger', 'img/tool-abc-irish-box-bass-chord-arranger-1.jpg', 'Open the ABC in the ABC Irish Button Box Bass/Chord Arranger', 'ABC Irish Button Box Bass/Chord Arranger', 'ABC Irish Button Box Bass/Chord Arranger') +
       '</div>' +
       '<div id="external_tools_panel_other" class="external-tools-grid" style="display:none;grid-template-columns:310px 310px;grid-template-rows:196px 196px 196px;column-gap:32px;row-gap:8px;justify-content:center;">' +
         toolCard('external_abc_encoder', 'img/abcencoderlogo.jpg', 'Export the tunes to Anton Zille\'s ABC Encoder for auto-formatting headers and sorting sets of tunes or ABC collections', 'N.S.S.S. ABC Encoder', 'N.S.S.S. ABC Encoder') +
@@ -4519,6 +4525,7 @@ const VIEWER_EXTERNAL_TOOLS={
   external_virtual_crane:['concertina/crane-concertina.html','Crane Duet Concertina','concertina'],
   external_virtual_maccann:['concertina/maccann-concertina.html','MacCann Duet Concertina','concertina'],
   external_concertina_harmony_arranger:['concertina/abc-concertina-harmony-arranger.html','ABC Concertina Harmony Arranger','arranger'],
+  external_irish_box_bass_chord_arranger:['abc-irish-box-bass-chord-arranger.html','ABC Irish Button Box Bass/Chord Arranger','arranger'],
   external_abc_encoder:['https://ns.tunebook.app/abc-encoder.html','N.S.S.S. ABC Encoder'],
   external_pureocarinas:['https://pureocarinas.com/phrase-by-phrase-abc-tune-tool','Pure Ocarinas Phrase-by-phrase Practice'],
   external_abcjs:['https://editor.drawthedots.com/','abcjs Quick Editor']
