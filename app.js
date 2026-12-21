@@ -31,7 +31,7 @@
  **/
 
 // Version number for the settings dialog
-var gVersionNumber = "3406_121626_1200";
+var gVersionNumber = "3407_122126_0900";
 
 var gMIDIInitStillWaiting = false;
 
@@ -31762,13 +31762,13 @@ async function processShareLink() {
       // Show update message?
       if (gLocalStorageAvailable){
 
-        var updatePresented = localStorage.sawUpdate_16Dec2026;
+        var updatePresented = localStorage.sawUpdate_21Dec2026;
 
         if (updatePresented != "true") {
 
           showWhatsNewScreen();
 
-          localStorage.sawUpdate_16Dec2026 = true;
+          localStorage.sawUpdate_21Dec2026 = true;
 
         }
 
@@ -61463,16 +61463,16 @@ function showWhatsNewScreen() {
   modal_msg += 'background:linear-gradient(135deg, #0b1f3a 0%, #145ca8 52%, #2f9df5 100%);';
   modal_msg += 'box-shadow:0 6px 16px rgba(0,0,0,0.14); color:#fff;">';
   modal_msg += '<div style="font-size:20pt; line-height:24pt; font-weight:bold;">What&apos;s New</div>';
-  modal_msg += '<div style="font-size:12pt; opacity:0.92; margin-top:3px;">Version ' + gVersionNumber + ' released 16 December 2026</div>';
+  modal_msg += '<div style="font-size:12pt; opacity:0.92; margin-top:3px;">Version ' + gVersionNumber + ' released 21 December 2026</div>';
   modal_msg += '</div>';
 
   // Feature card
   modal_msg += '<div style="margin:10px 0 6px 0; padding:6px 12px; border-radius:12px;';
   modal_msg += 'background:#fff; border:1px solid #e7e7e7; box-shadow:0 2px 10px rgba(0,0,0,0.06); font-size:12pt;">';
 
-  // Website Builder styles
-  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;">Added all five virtual concertinas and concertina harmony arranger to <strong>Open Tune in Another Tool</strong></p>';
-  modal_msg += '<p style="font-size:12pt;">Added the <strong>Anglo Concertina</strong>, <strong>English Concertina</strong>, <strong>Hayden Concertina</strong>, <strong>Crane Concertina</strong>, <strong>MacCann Concertina</strong>, and <strong>ABC Concertina Harmony Arrranger</strong> as external tool destinations for both single tune transfer from the <strong>Player</strong> or <strong>Tune Trainer</strong> or entire tunebook transfer from <strong>Open Tunes in Another Tool</strong>.</p>';
+  // Box arranger
+  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;">Added the <strong>ABC Irish Button Box Bass/Chord Arranger</strong> to <strong>Open Tune in Another Tool</strong></p>';
+  modal_msg += '<p style="font-size:12pt;">Added the <strong>ABC Irish Button Box Bass/Chord Arranger</strong> as an external tool destination for both single tune transfer from the <strong>Player</strong> or <strong>Tune Trainer</strong> or entire tunebook transfer from <strong>Open Tunes in Another Tool</strong>.</p>';
 
   modal_msg += '</div>';
 
@@ -61480,10 +61480,9 @@ function showWhatsNewScreen() {
   modal_msg += '<div style="margin:10px 0 6px 0; padding:6px 12px; border-radius:12px;';
   modal_msg += 'background:#fff; border:1px solid #e7e7e7; box-shadow:0 2px 10px rgba(0,0,0,0.06); font-size:12pt;">';
 
-  // Website Builder styles
-  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>New website style in the abcjs-eskin Website Builder</strong></p>';
-  modal_msg += '<p style="font-size:12pt;">Click <strong>Export Website</strong>, then <strong>Open abcjs-eskin Website Builder</strong>.</p>';
-  modal_msg += '<p style="font-size:12pt;">Under <strong>Website Style</strong>, choose <strong>ABC Tunebook Viewer</strong> for a searchable tune list with notation and playback for one tune at a time.</p>';
+  // Concertina tools
+  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;">Added all five <strong>Virtual Concertinas</strong> and the <strong>ABC Concertina Harmony Arranger</strong> to <strong>Open Tune in Another Tool</strong></p>';
+  modal_msg += '<p style="font-size:12pt;">Added the <strong>Anglo Concertina</strong>, <strong>English Concertina</strong>, <strong>Hayden Concertina</strong>, <strong>Crane Concertina</strong>, <strong>MacCann Concertina</strong>, and <strong>ABC Concertina Harmony Arranger</strong> as external tool destinations for both single tune transfer from the <strong>Player</strong> or <strong>Tune Trainer</strong> or entire tunebook transfer from <strong>Open Tunes in Another Tool</strong>.</p>';
 
   modal_msg += '</div>';
 
@@ -68305,13 +68304,13 @@ async function DoStartup() {
   // Show update message?
   if (gLocalStorageAvailable && (!isFromShare)){
 
-    var updatePresented = localStorage.sawUpdate_16Dec2026;
+    var updatePresented = localStorage.sawUpdate_21Dec2026;
 
     if (updatePresented != "true") {
 
       showWhatsNewScreen();
 
-      localStorage.sawUpdate_16Dec2026 = true;
+      localStorage.sawUpdate_21Dec2026 = true;
 
     }
 
@@ -72835,6 +72834,12 @@ function OpenInABCConcertinaHarmonyArranger(abc, single) {
   OpenVirtualConcertina('https://michaeleskin.com/tools/concertina/abc-concertina-harmony-arranger.html', 'ABC Concertina Harmony Arranger', single ? AggregateABCFileHeaderForShare(abc) : abc, single, true);
 }
 
+function OpenInABCIrishButtonBoxBassChordArranger(abc, single) {
+  if (!single && !gAllowWebExport) return;
+  sendGoogleAnalytics("action", "OpenInABCIrishButtonBoxBassChordArranger");
+  OpenVirtualConcertina('https://michaeleskin.com/tools/abc-irish-box-bass-chord-arranger.html', 'ABC Irish Button Box Bass/Chord Arranger', single ? AggregateABCFileHeaderForShare(abc) : abc, single, true);
+}
+
 function openInExternalTool(theABC, isFromPlayer){
 
   var toolCard = function(id, src, title, alt, label){
@@ -72896,6 +72901,7 @@ function openInExternalTool(theABC, isFromPlayer){
         toolCard('external_virtual_crane', 'img/tool-crane-concertina-1.jpg', 'Open the ABC in the virtual Crane Duet Concertina', 'Crane Duet Concertina', 'Crane Duet Concertina') +
         toolCard('external_virtual_maccann', 'img/tool-maccann-concertina-1.jpg', 'Open the ABC in the virtual MacCann Duet Concertina', 'MacCann Duet Concertina', 'MacCann Duet Concertina') +
         toolCard('external_concertina_harmony_arranger', 'img/tool-abc-concertina-harmony-arranger-1.jpg', 'Open the ABC in the ABC Concertina Harmony Arranger', 'ABC Concertina Harmony Arranger', 'ABC Concertina Harmony Arranger') +
+        toolCard('external_irish_box_bass_chord_arranger', 'img/tool-abc-irish-box-bass-chord-arranger-1.jpg', 'Open the ABC in the ABC Irish Button Box Bass/Chord Arranger', 'ABC Irish Button Box Bass/Chord Arranger', 'ABC Irish Button Box Bass/Chord Arranger') +
       '</div>' +
       '<div id="external_tools_panel_other" style="display:none;grid-template-columns:310px 310px;grid-template-rows:196px 196px 196px;column-gap:32px;row-gap:8px;justify-content:center;">' +
         toolCard('external_abc_encoder', 'img/abcencoderlogo.jpg', 'Export the tunes to Anton Zille\'s ABC Encoder for auto-formatting headers and sorting sets of tunes or ABC collections', 'N.S.S.S. ABC Encoder', 'N.S.S.S. ABC Encoder') +
@@ -73016,6 +73022,8 @@ function openInExternalTool(theABC, isFromPlayer){
   if (elem) elem.onclick = function(){ launchVirtualConcertina('maccann-concertina.html', 'MacCann Duet Concertina', theABC, isFromPlayer); };
   elem = document.getElementById("external_concertina_harmony_arranger");
   if (elem) elem.onclick = function(){ OpenInABCConcertinaHarmonyArranger(theABC, isFromPlayer); };
+  elem = document.getElementById("external_irish_box_bass_chord_arranger");
+  if (elem) elem.onclick = function(){ OpenInABCIrishButtonBoxBassChordArranger(theABC, isFromPlayer); };
 
   // Source tool handlers are installed before favorites relay clicks to them.
   selectExternalToolsTab(gExternalToolsLastTab);
