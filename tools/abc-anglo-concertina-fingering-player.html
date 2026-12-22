@@ -1508,7 +1508,7 @@ body.lessonMode .toolbar .shareButtons > button:not(#exportPdfBtn) {
 <div id="helpOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:10000;padding:50px 24px 24px">
   <div style="max-width:680px;height:calc(100dvh - 74px);max-height:760px;margin:0 auto;background:#fff;display:flex;flex-direction:column;padding:20px 28px;box-shadow:0 15px 45px rgba(0,0,0,.3)">
     <h2 style="text-align:center;margin:0 0 24px">ABC Anglo Concertina Fingering Player Instructions</h2>
- <p class="help-version-subtitle">Version 4.18</p>
+ <p class="help-version-subtitle">Version 4.19</p>
 
     <div style="flex:1;min-height:0;overflow:auto;line-height:1.48;padding-right:14px">
       <p style="text-align:left;font-weight:700;margin:0 0 6px">Credits</p>
@@ -2632,6 +2632,14 @@ var angloFingeringsGenerator = function (theABC, callback){
 
             } else {
 
+                // The standalone solver can find buttons by equivalent MIDI
+                // pitch even when the original ABC spellings differ.
+                var targetMidi = angloNoteMidi(note.normalizedValue);
+                if (targetMidi !== null) {
+                    if (targetMidi === angloNoteMidi(button.notes[PUSH_INDEX])) return PUSH_NAME;
+                    if (targetMidi === angloNoteMidi(button.notes[DRAW_INDEX])) return DRAW_NAME;
+                }
+
                 return " "; // Better than saying "null"
 
             }
@@ -3122,7 +3130,7 @@ var angloFingeringsGenerator = function (theABC, callback){
         var nextKeyChange = 0;
 
         // Find all the notes
-        var regex = /([=^_]?[a-gA-G][',]?|\|)/g;
+        var regex = /([=^_]?[a-gA-G][',]*|\|)/g;
         var notes = [];
         var m;
         while (m = regex.exec(sanitizedInput)) {
@@ -3302,7 +3310,24 @@ var angloFingeringsGenerator = function (theABC, callback){
     }
 
     // Normalizes the given note string, given the key signature.
+    // Canonicalize equivalent ABC octave spellings for instrument lookup only.
+    // C' and c both denote C5; c, and C both denote C4. Retain the accidental
+    // prefix and leave the original ABC text, duration and source index unchanged.
+    function canonicalizeTabAbcOctave(value) {
+        return value.replace(/^([=^_]?)([A-Ga-g])([',]*)$/, function(match, accidental, letter, marks) {
+            var octave = letter === letter.toLowerCase() ? 1 : 0;
+            for (var i = 0; i < marks.length; ++i) {
+                octave += marks[i] === "'" ? 1 : -1;
+            }
+            return accidental + (octave > 0
+                ? letter.toLowerCase() + "'".repeat(octave - 1)
+                : letter.toUpperCase() + ",".repeat(-octave));
+        });
+    }
+
     function normalize(value) {
+
+        value = canonicalizeTabAbcOctave(value);
 
         var i = value.search(/[A-G]/i);
         if (i == -1) {
@@ -3994,7 +4019,7 @@ function drawDiagram(item=null,force=false){
   if((displayMode==="all"||displayMode==="focus")&&item){
     const physical=item.button.replace(/^L9a$/,"L9").replace(/^R1x$/,"R1");
     const p=POS[physical];
-    if(p){
+    if(p && (item.direction==="push" || item.direction==="draw")){
       // Restore the active button to full opacity above the faded board.
       if(displayMode==="focus"){
         const bm=mapFor($("system").value),pair=bm[physical]||["?","?"];

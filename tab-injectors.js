@@ -59,6 +59,21 @@ function collectABCKeyChanges(originalInput, cleanedInput) {
     return events;
 }
 
+// Canonicalize equivalent ABC octave spellings for instrument lookup only.
+// C' and c both denote C5; c, and C both denote C4. Retain the accidental
+// prefix and leave the original ABC text, duration and source index unchanged.
+function canonicalizeTabAbcOctave(value) {
+    return value.replace(/^([=^_]?)([A-Ga-g])([',]*)$/, function(match, accidental, letter, marks) {
+        var octave = letter === letter.toLowerCase() ? 1 : 0;
+        for (var i = 0; i < marks.length; ++i) {
+            octave += marks[i] === "'" ? 1 : -1;
+        }
+        return accidental + (octave > 0
+            ? letter.toLowerCase() + "'".repeat(octave - 1)
+            : letter.toUpperCase() + ",".repeat(-octave));
+    });
+}
+
 var angloFingeringsGenerator = function (theABC, callback){
 
     var gAngloVerbose = false;
@@ -1333,7 +1348,7 @@ var angloFingeringsGenerator = function (theABC, callback){
         angloLog("sanitized input:\n" + sanitizedInput);
 
         // Find all the notes
-        var regex = /([=^_]?[a-gA-G][',]?|\|)/g;
+        var regex = /([=^_]?[a-gA-G][',]*|\|)/g;
         var notes = [];
         var m;
         while (m = regex.exec(sanitizedInput)) {
@@ -1516,6 +1531,8 @@ var angloFingeringsGenerator = function (theABC, callback){
 
     // Normalizes the given note string, given the key signature.
     function normalize(value) {
+
+        value = canonicalizeTabAbcOctave(value);
 
         var i = value.search(/[A-G]/i);
         if (i == -1) {
@@ -2460,7 +2477,7 @@ var boxTabGenerator = function (theABC){
         log("sanitized input:" + sanitizedInput);
 
         // Find all the notes
-        var regex = /([=^_]?[a-gA-G][',]?|\|)/g;
+        var regex = /([=^_]?[a-gA-G][',]*|\|)/g;
         var notes = [];
         var m;
         while (m = regex.exec(sanitizedInput)) {
@@ -2496,6 +2513,8 @@ var boxTabGenerator = function (theABC){
     // extraneous natural signs.
     // Returns the normalized note string.
     function normalize(value) {
+
+        value = canonicalizeTabAbcOctave(value);
 
         // Find note base name
         var i = value.search(/[A-G]/i);
@@ -3301,7 +3320,7 @@ var bambooFluteTabGenerator = function (theABC){
         log("sanitized input:" + sanitizedInput);
 
         // Find all the notes
-        var regex = /([=^_]?[a-gA-G][',]?|\|)/g;
+        var regex = /([=^_]?[a-gA-G][',]*|\|)/g;
         var notes = [];
         var m;
         while (m = regex.exec(sanitizedInput)) {
@@ -3337,6 +3356,8 @@ var bambooFluteTabGenerator = function (theABC){
     // extraneous natural signs.
     // Returns the normalized note string.
     function normalize(value) {
+
+        value = canonicalizeTabAbcOctave(value);
 
         // Find note base name
         var i = value.search(/[A-G]/i);
@@ -5135,7 +5156,7 @@ var fiddleFingeringsGenerator = function (theABC,stringNameStyle){
         log("sanitized input:" + sanitizedInput);
 
         // Find all the notes
-        var regex = /([=^_]?[a-gA-G][',]?|\|)/g;
+        var regex = /([=^_]?[a-gA-G][',]*|\|)/g;
         var notes = [];
         var m;
         while (m = regex.exec(sanitizedInput)) {
@@ -5191,6 +5212,8 @@ var fiddleFingeringsGenerator = function (theABC,stringNameStyle){
     // extraneous natural signs.
     // Returns the normalized note string.
     function normalize(value) {
+
+        value = canonicalizeTabAbcOctave(value);
 
         // Find note base name
         var i = value.search(/[A-G]/i);
@@ -6037,7 +6060,7 @@ var MDTablatureGenerator = function (theABC){
         log("sanitized input:" + sanitizedInput);
 
         // Find all the notes
-        var regex = /([=^_]?[a-gA-G][',]?|\|)/g;
+        var regex = /([=^_]?[a-gA-G][',]*|\|)/g;
         var notes = [];
         var m;
         while (m = regex.exec(sanitizedInput)) {
@@ -6073,6 +6096,8 @@ var MDTablatureGenerator = function (theABC){
     // extraneous natural signs.
     // Returns the normalized note string.
     function normalize(value) {
+
+        value = canonicalizeTabAbcOctave(value);
 
         // Find note base name
         var i = value.search(/[A-G]/i);
