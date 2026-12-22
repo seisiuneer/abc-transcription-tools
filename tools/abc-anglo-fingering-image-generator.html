@@ -1500,7 +1500,7 @@ var angloFingeringsGenerator = function (theABC, callback){
         var nextKeyChange = 0;
 
         // Find all the notes
-        var regex = /([=^_]?[a-gA-G][',]?|\|)/g;
+        var regex = /([=^_]?[a-gA-G][',]*|\|)/g;
         var notes = [];
         var m;
         while (m = regex.exec(sanitizedInput)) {
@@ -1680,7 +1680,24 @@ var angloFingeringsGenerator = function (theABC, callback){
     }
 
     // Normalizes the given note string, given the key signature.
+    // Canonicalize equivalent ABC octave spellings for instrument lookup only.
+    // C' and c both denote C5; c, and C both denote C4. Retain the accidental
+    // prefix and leave the original ABC text, duration and source index unchanged.
+    function canonicalizeTabAbcOctave(value) {
+        return value.replace(/^([=^_]?)([A-Ga-g])([',]*)$/, function(match, accidental, letter, marks) {
+            var octave = letter === letter.toLowerCase() ? 1 : 0;
+            for (var i = 0; i < marks.length; ++i) {
+                octave += marks[i] === "'" ? 1 : -1;
+            }
+            return accidental + (octave > 0
+                ? letter.toLowerCase() + "'".repeat(octave - 1)
+                : letter.toUpperCase() + ",".repeat(-octave));
+        });
+    }
+
     function normalize(value) {
+
+        value = canonicalizeTabAbcOctave(value);
 
         var i = value.search(/[A-G]/i);
         if (i == -1) {
@@ -1879,7 +1896,7 @@ $("level").addEventListener("change", saveLevelPreference);
 async function showInstructions() {
   const html = `
     <h2>Instructions</h2>
-     <p class="help-version-subtitle" style="margin:-6px 0 18px;text-align:center;color:#61717a;font-size:.9rem;font-weight:600">Version 1.9</p>
+     <p class="help-version-subtitle" style="margin:-6px 0 18px;text-align:center;color:#61717a;font-size:.9rem;font-weight:600">Version 1.10</p>
 
     <p>This tool creates a sequence of JPEG fingering diagrams from one or more ABC tunes for a 30-button Anglo concertina.</p>
 
