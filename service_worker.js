@@ -8,7 +8,12 @@
 //
 //
 //
-// Updated 22 December 2026 1400
+//
+//
+// Updated 23 December 2026 1900
+//
+//
+//
 //
 //
 //
@@ -17,7 +22,7 @@
 //
 //
 
-const cacheName = 'abctoolscache-3408';
+const cacheName = 'abctoolscache-3409';
 
 const contentToCache = [
     'abctools.html',
@@ -122,6 +127,7 @@ const contentToCache = [
     'img/tool-hayden-concertina-1.jpg',
     'img/tool-crane-concertina-1.jpg',
     'img/tool-maccann-concertina-1.jpg',
+    'img/tool-tritone-concertina-1.jpg',
     'img/tool-abc-concertina-harmony-arranger-1.jpg',
     'img/tool-abc-irish-box-bass-chord-arranger-1.jpg',
     'img/abc-android-icon-144x144.png',
